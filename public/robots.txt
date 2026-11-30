@@ -2,6 +2,33 @@
 User-agent: *
 Allow: /
 
-# Host & Sitemap
-Host: https://www.currenflow.com
+# AI search / answer engines (they cite and link to the source)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# AI training crawlers (change to Disallow: / to opt out)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://www.currenflow.com/sitemap.xml

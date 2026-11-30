@@ -1,0 +1,23 @@
+# CurrenFlow
+
+> Free currency converter using mid-market exchange rates for 160+ currencies, plus guides on bank FX markups, mid-market vs retail rates and international transfers. Rates come from open.er-api.com and are indicative, not financial advice.
+
+## Popular conversions
+- [USD to PKR](https://www.currenflow.com/usd-to-pkr): US Dollar to Pakistani Rupee
+- [USD to INR](https://www.currenflow.com/usd-to-inr): US Dollar to Indian Rupee
+- [USD to BDT](https://www.currenflow.com/usd-to-bdt): US Dollar to Bangladeshi Taka
+- [USD to AUD](https://www.currenflow.com/usd-to-aud): US Dollar to Australian Dollar
+- [GBP to EUR](https://www.currenflow.com/gbp-to-eur): British Pound to Euro
+- [USD to JPY](https://www.currenflow.com/usd-to-jpy): US Dollar to Japanese Yen
+- [BTC to USD](https://www.currenflow.com/btc-to-usd): Bitcoin to US Dollar
+
+## Guides
+- [Hidden bank exchange rate fees](https://www.currenflow.com/guides/hidden-bank-exchange-rate-fees): how banks add 3%-5% markups
+- [Mid-market vs retail exchange rates](https://www.currenflow.com/guides/mid-market-vs-retail-exchange-rates)
+- [How central banks impact forex](https://www.currenflow.com/guides/how-central-banks-impact-forex)
+- [International money transfer mistakes](https://www.currenflow.com/guides/international-money-transfer-mistakes)
+- [Currency pairs, spreads and pips](https://www.currenflow.com/guides/understanding-currency-pairs-forex-spreads)
+
+## About
+- [About and methodology](https://www.currenflow.com/about)
+- [Contact](https://www.currenflow.com/contact)

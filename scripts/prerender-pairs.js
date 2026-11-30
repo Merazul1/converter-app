@@ -127,6 +127,51 @@ const BENCHMARK_RATES = {
   ETH: 0.00031
 };
 
+// ---- GEO: live build-time rates (falls back to the static benchmarks above) ----
+const BUILD_TIME = new Date();
+let RATES_LIVE = false;
+let RATES_AS_OF = BUILD_TIME;
+let BTC_USD = 68000; // fallback only; overwritten when the live price loads
+
+async function getJson(url) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  return res.json();
+}
+
+try {
+  const data = await getJson('https://open.er-api.com/v6/latest/USD');
+  if (data.result !== 'success' || !data.rates) throw new Error('unexpected response');
+  for (const code of Object.keys(BENCHMARK_RATES)) {
+    if (!['BTC', 'ETH'].includes(code) && data.rates[code]) BENCHMARK_RATES[code] = data.rates[code];
+  }
+  if (data.time_last_update_unix) RATES_AS_OF = new Date(data.time_last_update_unix * 1000);
+  RATES_LIVE = true;
+  console.log(`✓ Loaded live fiat rates (as of ${RATES_AS_OF.toISOString()})`);
+} catch (err) {
+  console.warn(`! Live fiat rates unavailable, using static benchmarks: ${err.message}`);
+}
+
+try {
+  const btc = await getJson('https://api.coinbase.com/v2/prices/BTC-USD/spot');
+  const eth = await getJson('https://api.coinbase.com/v2/prices/ETH-USD/spot');
+  const btcPrice = parseFloat(btc.data.amount);
+  const ethPrice = parseFloat(eth.data.amount);
+  if (btcPrice > 0 && ethPrice > 0) {
+    BTC_USD = btcPrice;
+    BENCHMARK_RATES.BTC = 1 / btcPrice;
+    BENCHMARK_RATES.ETH = 1 / ethPrice;
+    console.log('✓ Loaded live BTC/ETH prices');
+  }
+} catch (err) {
+  console.warn(`! Live crypto prices unavailable, using static benchmarks: ${err.message}`);
+}
+
+const AS_OF_ISO = RATES_AS_OF.toISOString();
+const AS_OF_HUMAN = RATES_AS_OF.toLocaleString('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC'
+}) + ' UTC';
+
 const POPULAR_PAIRS = [
   { from: 'USD', to: 'EUR' },
   { from: 'EUR', to: 'USD' },
@@ -238,8 +283,8 @@ for (const pair of POPULAR_PAIRS) {
   } else {
     estRate = (BENCHMARK_RATES[pair.to] || 1.0) / (BENCHMARK_RATES[pair.from] || 1.0);
   }
-  if (pair.from === 'BTC' && pair.to === 'USD') estRate = 68000;
-  if (pair.from === 'USD' && pair.to === 'BTC') estRate = 1 / 68000;
+  if (pair.from === 'BTC' && pair.to === 'USD') estRate = BTC_USD;
+  if (pair.from === 'USD' && pair.to === 'BTC') estRate = 1 / BTC_USD;
 
   const rateStr = getRateStr(pair, estRate);
   const pageTitle = getPairTitle(pair, rateStr);
@@ -323,7 +368,30 @@ for (const pair of POPULAR_PAIRS) {
     ]
   };
 
-  const extraHead = `    <script type="application/ld+json">\n${JSON.stringify([breadcrumbsSchema, faqSchema], null, 2)}\n    </script>`;
+  // GEO: WebApplication + WebPage schema so AI engines can identify the tool and the data freshness
+  const webAppSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `${pair.from} to ${pair.to} Currency Converter`,
+    url: pairUrl,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@id': 'https://www.currenflow.com/#organization' }
+  };
+  const webPageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${pairUrl}#webpage`,
+    url: pairUrl,
+    name: pageTitle,
+    description: pageDesc,
+    dateModified: AS_OF_ISO,
+    isPartOf: { '@id': 'https://www.currenflow.com/#website' },
+    publisher: { '@id': 'https://www.currenflow.com/#organization' }
+  };
+
+  const extraHead = `    <script type="application/ld+json">\n${JSON.stringify([breadcrumbsSchema, faqSchema, webAppSchema, webPageSchema], null, 2)}\n    </script>`;
 
   // Custom body replacer for static crawler fallback: strips homepage boilerplate and outputs pure pair content
   const pairBodyReplacer = (rawHtml) => {
@@ -399,6 +467,11 @@ for (const pair of POPULAR_PAIRS) {
         <section style="text-align: center; margin-bottom: 48px;">
           <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; line-height: 1.25; margin-bottom: 16px;">${pair.from} to ${pair.to}: 1 ${pair.from} = ${rateStr} ${pair.to} Live Rate</h1>
           <p style="font-size: 1.125rem; color: #475569; max-width: 720px; margin: 0 auto; line-height: 1.6;">1 ${fromName} (${pair.from}) equals ${rateStr} ${toName} (${pair.to}) today at live interbank mid-market exchange rates. Free instant currency calculator, popular conversion tables, and real-time market data.</p>
+        </section>
+
+        <section id="quick-answer" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 16px; padding: 20px 24px; margin-bottom: 32px;">
+          <p style="margin: 0 0 8px 0; font-size: 1.125rem; color: #0f172a;"><strong>1 ${pair.from} = ${rateStr} ${pair.to}</strong> &mdash; ${RATES_LIVE ? `mid-market rate as of <time datetime="${AS_OF_ISO}">${AS_OF_HUMAN}</time>` : 'indicative mid-market rate; use the live converter for the current figure'}.</p>
+          <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.6;">${isCryptoPair ? 'Prices vary slightly between exchanges and include spreads at withdrawal.' : 'Banks and transfer providers typically quote 1%&ndash;5% worse than this rate.'} Source: ${RATES_LIVE ? 'open.er-api.com' : 'CurrenFlow benchmark data'}. Indicative rates only; not financial advice. <a href="/about" style="color: #2563eb;">Methodology</a>.</p>
         </section>
 
         <section style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); margin-bottom: 48px;">
