@@ -112,7 +112,7 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
 
               {/* Card Footer */}
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-slate-400 font-medium">{guide.date}</span>
+                <span className="text-slate-500 font-medium text-[11px]">By {guide.author}</span>
                 <span className="inline-flex items-center gap-1 font-bold text-blue-600 group-hover:translate-x-0.5 transition-transform">
                   Read Guide <ArrowRight size={13} />
                 </span>

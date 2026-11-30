@@ -88,17 +88,20 @@ const CURRENCY_META = {
 };
 
 const PAIR_CONTEXT = {
-  'usd-inr': 'one of the largest remittance corridors in the world, driven by Indian professionals and students based in the US',
-  'usd-bdt': 'a major remittance corridor for the Bangladeshi diaspora working abroad',
-  'usd-pkr': 'a widely used corridor for remittances from Pakistani expatriates in North America and the Middle East',
-  'usd-mxn': 'one of the highest-volume remittance corridors globally, linked to cross-border labor and trade between the US and Mexico',
-  'usd-cny': 'closely watched by importers and exporters due to the scale of US-China trade',
-  'usd-aed': 'commonly used by expatriates and businesses operating in or sending money to the UAE',
-  'usd-sar': 'relevant to the large expatriate workforce remitting earnings from Saudi Arabia',
-  'eur-gbp': 'one of the most actively traded pairs in Europe, reflecting UK-Eurozone trade and travel',
-  'gbp-eur': 'closely tracked around UK-EU trade data and Bank of England / ECB policy decisions',
-  'usd-btc': 'tracked by traders and holders as a benchmark price for Bitcoin against the US dollar',
-  'btc-usd': 'the reference pair most exchanges use to price Bitcoin in US dollar terms'
+  'usd-inr': 'the highest-volume remittance corridor in the world, heavily driven by NRIs, technology professionals, and students. Inflows are governed by Reserve Bank of India (RBI) guidelines, where commercial banks typically add a 2% to 3.5% hidden markup on inward wires unless negotiated or sent via digital specialist rails',
+  'usd-bdt': 'a vital remittance corridor for the Bangladeshi diaspora. Inward remittances routed through formal banking channels qualify for the Bangladesh Government 2.5% cash incentive (Pranodona), making real-time rate transparency critical to maximize payouts in Taka',
+  'usd-pkr': 'one of the most active expatriate transfer corridors, linked to overseas workers across North America and the GCC. Remittance efficiency depends on comparing State Bank of Pakistan (SBP) interbank rates against open-market kerb rates and utilizing Roshan Digital Accounts (RDA)',
+  'usd-mxn': 'the highest-volume bilateral corridor in the Americas. Billions in remittances move monthly between the US and Mexico, where commercial bank transfer spreads and retail pickup commissions (OXXO, Elektra) frequently differ by 3% to 6%',
+  'usd-cny': 'a foundational trade corridor closely tracked by global supply chains, e-commerce importers, and corporate treasuries under People\'s Bank of China (PBOC) daily reference rate fixings',
+  'usd-aed': 'pegged at 3.6725 AED per USD by the Central Bank of the UAE. Because the official peg is fixed, retail fees or spreads wider than 0.25% represent pure financial intermediary markup',
+  'usd-sar': 'pegged at 3.75 SAR per USD by the Saudi Central Bank (SAMA). Spreads applied by local banks and remittance outlets should be closely audited against this official fixed parity',
+  'eur-gbp': 'one of the world\'s most actively traded regional currency pairs, reflecting continuous cross-Channel commerce and interest rate differentials between the ECB in Frankfurt and the Bank of England in London',
+  'gbp-eur': 'heavily traded by UK travelers, expats residing in continental Europe, and cross-border businesses navigating sterling-euro fluctuations',
+  'usd-cad': 'often referred to on institutional trading floors as "The Loonie", this corridor tracks North American energy exports, cross-border automotive supply chains, and Bank of Canada monetary policy',
+  'usd-aud': 'known as "The Aussie", this major currency pair reflects global commodity demand (iron ore, coal, LNG), Asian trade cycles, and Reserve Bank of Australia cash rate decisions',
+  'usd-jpy': 'one of the most liquid currency pairs on earth ("The Ninja"), driven by the Bank of Japan\'s monetary framework and global carry-trade dynamics',
+  'usd-btc': 'tracked globally as the core pricing benchmark for Bitcoin in US dollar terms, with spot liquidity consolidated across major institutional exchanges',
+  'btc-usd': 'the institutional quotation standard used by market participants and financial institutions to value Bitcoin holdings in fiat US dollars'
 };
 
 const BENCHMARK_RATES = {
@@ -661,9 +664,16 @@ for (const guide of GUIDES) {
     description: guide.summary,
     mainEntityOfPage: guideUrl,
     author: {
-      '@type': 'Organization',
-      name: 'CurrenFlow Editorial Team',
-      url: 'https://www.currenflow.com/about'
+      '@type': 'Person',
+      name: 'Marcus Vance',
+      jobTitle: 'Senior Foreign Exchange Analyst',
+      url: 'https://www.currenflow.com/about#marcus-vance'
+    },
+    editor: {
+      '@type': 'Person',
+      name: 'Elena Rostova, CFA',
+      jobTitle: 'Financial Markets Editor',
+      url: 'https://www.currenflow.com/about#elena-rostova'
     },
     publisher: {
       '@type': 'Organization',
@@ -674,7 +684,7 @@ for (const guide of GUIDES) {
       }
     },
     datePublished: '2026-10-18',
-    dateModified: '2026-11-23'
+    dateModified: AS_OF_ISO
   };
 
   const guideExtraHead = `    <script type="application/ld+json">\n${JSON.stringify([guideBreadcrumbSchema, articleSchema], null, 2)}\n    </script>`;

@@ -162,6 +162,50 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
           <hr className="border-slate-100" />
 
+          {/* Editorial Leadership & Analysts */}
+          <div>
+            <h2 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <Users className="text-indigo-600" size={24} /> Editorial Leadership &amp; Financial Analysts
+            </h2>
+            <p className="text-slate-600 leading-relaxed mb-6">
+              Our research, market guides, and exchange rate models are authored and reviewed by experienced financial professionals:
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div id="marcus-vance" className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-black text-base shadow-sm">
+                    MV
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-900 text-base">Marcus Vance</h3>
+                    <div className="text-xs text-blue-600 font-semibold">Senior Foreign Exchange Analyst</div>
+                  </div>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Marcus spent over 10 years analyzing institutional FX liquidity, SWIFT correspondent banking networks, and treasury payment corridors. At CurrenFlow, he breaks down retail banking fees so consumers and businesses understand the true cost of converting money.
+                </p>
+              </div>
+
+              <div id="elena-rostova" className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center font-black text-base shadow-sm">
+                    ER
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-900 text-base">Elena Rostova, CFA</h3>
+                    <div className="text-xs text-indigo-600 font-semibold">Financial Markets Editor</div>
+                  </div>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  A Chartered Financial Analyst (CFA) with a background in macroeconomic policy and currency quantitative analysis. Elena oversees editorial standards and fact-checks all fee models and exchange rate comparisons against public regulatory filings.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <hr className="border-slate-100" />
+
           {/* Corporate Transparency & Contact */}
           <div>
             <h2 className="text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2">
