@@ -1,7 +1,4 @@
-# Rebuilds the site daily so prerendered rates and timestamps stay fresh.
-# Setup: Vercel -> Project -> Settings -> Git -> Deploy Hooks -> create hook,
-# then GitHub -> Settings -> Secrets -> Actions -> add VERCEL_DEPLOY_HOOK.
-name: Daily rebuild
+name: Daily rebuild & IndexNow
 on:
   schedule:
     - cron: '15 2 * * *'
@@ -10,5 +7,19 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       - name: Trigger Vercel deploy
         run: curl -fsS -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}"
+
+      - name: Wait for Vercel deployment to go live
+        run: sleep 60
+
+      - name: Notify IndexNow of updated URLs
+        run: node scripts/indexnow.js
