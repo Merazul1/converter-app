@@ -194,13 +194,13 @@ export function App() {
         if (isDefaultHome) {
           metaDesc.setAttribute(
             'content',
-            'Convert 160+ world currencies at live mid-market exchange rates. Free instant currency calculator, popular conversion tables, and real-time interbank charts.'
+            'Convert 160+ world currencies at live mid-market exchange rates. Free instant currency calculator, conversion tables, and bank fee comparisons.'
           );
         } else {
           const rateSentence = rateStr ? `1 ${fromCurrency} = ${rateStr} ${toCurrency}. ` : '';
           metaDesc.setAttribute(
             'content',
-            `Live ${fromCurrency} to ${toCurrency} exchange rate: ${rateSentence}Free instant currency calculator, popular conversion tables, and real-time interbank charts.`
+            `Live ${fromCurrency} to ${toCurrency} exchange rate: ${rateSentence}Free instant currency calculator, conversion tables, and bank fee comparisons.`
           );
         }
       }
