@@ -318,7 +318,7 @@ for (const pair of POPULAR_PAIRS) {
   const isCryptoPair = fromMeta.crypto || toMeta.crypto;
 
   let specificFaqQuestion = `Do commercial banks charge hidden fees converting ${pair.from} to ${pair.to}?`;
-  let specificFaqAnswer = `Yes, traditional retail banks typically add a 3% to 5% spread markup on foreign exchange rates. See our guide to hidden bank fees: https://www.currenflow.com/guides/hidden-bank-exchange-rate-fees`;
+  let specificFaqAnswer = `Yes, traditional retail banks typically add a provider fees or spreads on foreign exchange rates. See our guide to hidden bank fees: https://www.currenflow.com/guides/hidden-bank-exchange-rate-fees`;
 
   if (slug === 'usd-to-pkr') {
     specificFaqQuestion = `How much is 60,000 USD in Pakistani Rupees?`;
@@ -349,7 +349,7 @@ for (const pair of POPULAR_PAIRS) {
         name: `What is 1 ${pair.from} to ${pair.to} today?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `1 ${fromName} (${pair.from}) equals ${rateStr} ${toName} (${pair.to}) at the live interbank mid-market exchange rate.`
+          text: `1 ${fromName} (${pair.from}) equals ${rateStr} ${toName} (${pair.to}) at the indicative reference exchange rate.`
         }
       },
       {
@@ -407,7 +407,7 @@ for (const pair of POPULAR_PAIRS) {
 
     const bankFeeLine = isCryptoPair
       ? `Crypto exchanges typically widen the spread around ${pair.from}/${pair.to} rather than charging a flat fee, so the quoted price often already includes a 1%–3% spread before withdrawal costs.`
-      : `When converting funds between ${fromMeta.region || fromName} and ${toMeta.region || toName}, high-street commercial banks routinely add a 3% to 5% retail markup on top of the mid-market rate. Review our <a href="/guides/hidden-bank-exchange-rate-fees" style="color: #2563eb; font-weight: 600; text-decoration: underline;">guide to hidden bank fees</a> to see how retail quotes compare to the true interbank baseline.`;
+      : `When converting funds between ${fromMeta.region || fromName} and ${toMeta.region || toName}, high-street commercial banks routinely add a provider fees or spreads on top of the mid-market rate. Review our <a href="/guides/hidden-bank-exchange-rate-fees" style="color: #2563eb; font-weight: 600; text-decoration: underline;">guide to hidden bank fees</a> to see how retail quotes compare to the true interbank baseline.`;
 
     // Amounts table with searched queries
     let sampleAmounts = [1, 5, 10, 25, 50, 100, 250, 500, 1000, 5000];
@@ -461,14 +461,14 @@ for (const pair of POPULAR_PAIRS) {
     const amountsTableHtml = `
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
             <h3 style="font-size: 1.125rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 6px;">Convert ${fromName} to ${toName} &mdash; Popular Amounts &amp; Bank Fee Comparison</h3>
-            <p style="color: #64748b; font-size: 13px; margin-top: 0; margin-bottom: 14px;">Live mid-market totals compared against a typical 3.5% retail bank currency spread.</p>
+            <p style="color: #64748b; font-size: 13px; margin-top: 0; margin-bottom: 14px;">Illustrative conversion totals using the reference rate. Actual provider quotes may differ and may include fees or spreads.</p>
             <div style="overflow-x: auto;">
               <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
                 <thead>
                   <tr style="border-bottom: 2px solid #e2e8f0; color: #475569; background: #f8fafc;">
                     <th style="padding: 10px 12px;">Amount (${pair.from})</th>
                     <th style="padding: 10px 12px;">CurrenFlow Live Mid-Market</th>
-                    <th style="padding: 10px 12px;">Typical Bank Rate (~3.5% spread)</th>
+                    <th style="padding: 10px 12px;">Illustrative reference amount (not a provider quote)</th>
                     <th style="padding: 10px 12px;">Estimated Savings</th>
                   </tr>
                 </thead>
@@ -520,7 +520,7 @@ for (const pair of POPULAR_PAIRS) {
 
         <section id="quick-answer" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 16px; padding: 20px 24px; margin-bottom: 32px;">
           <p style="margin: 0 0 8px 0; font-size: 1.125rem; color: #0f172a;"><strong>1 ${pair.from} = ${rateStr} ${pair.to}</strong> &mdash; ${RATES_LIVE ? `mid-market rate as of <time datetime="${AS_OF_ISO}">${AS_OF_HUMAN}</time>` : 'indicative mid-market rate; use the live converter for the current figure'}.</p>
-          <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.6;">${isCryptoPair ? 'Prices vary slightly between exchanges and include spreads at withdrawal.' : 'Banks and transfer providers typically quote 1%&ndash;5% worse than this rate.'} Source: ${RATES_LIVE ? (isCryptoPair ? 'Coinbase spot feed' : 'open.er-api.com') : 'CurrenFlow benchmark data'}. Indicative rates only; not financial advice. <a href="/about" style="color: #2563eb;">How we get rates</a>.</p>
+          <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.6;">${isCryptoPair ? 'Prices vary slightly between exchanges and include spreads at withdrawal.' : 'Provider rates and fees vary. Check the final quote with your provider.'} Source: ${RATES_LIVE ? (isCryptoPair ? 'Coinbase spot feed' : 'open.er-api.com') : 'CurrenFlow benchmark data'}. Indicative rates only; not financial advice. <a href="/about" style="color: #2563eb;">How we get rates</a>.</p>
         </section>
 
         <section style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); margin-bottom: 48px;">
@@ -544,7 +544,7 @@ for (const pair of POPULAR_PAIRS) {
           <div style="display: flex; flex-direction: column; gap: 12px;">
             <div style="padding: 16px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700; color: #0f172a;">What is 1 ${pair.from} to ${pair.to} today?</h4>
-              <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">1 ${fromName} (${pair.from}) equals ${rateStr} ${toName} (${pair.to}) at the live interbank mid-market exchange rate on CurrenFlow.</p>
+              <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">1 ${fromName} (${pair.from}) equals ${rateStr} ${toName} (${pair.to}) at the indicative reference exchange rate on CurrenFlow.</p>
             </div>
             <div style="padding: 16px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
               <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700; color: #0f172a;">${specificFaqQuestion}</h4>
@@ -557,7 +557,7 @@ for (const pair of POPULAR_PAIRS) {
           </div>
 
           <div style="margin-top: 24px; padding: 14px 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 12px; color: #64748b; line-height: 1.5;">
-            <strong>How We Get Rates &amp; Editorial Notice:</strong> Fiat rates are fetched from open.er-api.com and crypto spot rates from Coinbase; static pages rebuild daily at 02:15 UTC and the live app refreshes in your browser. Reviewed by <a href="/about#marcus-vance" style="color: #2563eb;">Marcus Vance</a> and <a href="/about#elena-rostova" style="color: #2563eb;">Elena Rostova, CFA</a>. Indicative only &mdash; not financial advice.
+            <strong>Rate Source &amp; Methodology:</strong> Fiat reference rates are retrieved from open.er-api.com and cryptocurrency spot prices from Coinbase where available. Source update times are shown when provided. Rates are indicative and may differ from actual transaction quotes. This information is for general reference and is not financial advice. <a href="/about" style="color: #2563eb;">About our data sources</a>.
           </div>
         </section>
       </main>`;
@@ -714,16 +714,8 @@ for (const guide of GUIDES) {
     description: guide.summary,
     mainEntityOfPage: guideUrl,
     author: {
-      '@type': 'Person',
-      name: 'Marcus Vance',
-      jobTitle: 'Senior Foreign Exchange Analyst',
-      url: 'https://www.currenflow.com/about#marcus-vance'
-    },
-    editor: {
-      '@type': 'Person',
-      name: 'Elena Rostova, CFA',
-      jobTitle: 'Financial Markets Editor',
-      url: 'https://www.currenflow.com/about#elena-rostova'
+      '@type': 'Organization',
+      name: 'CurrenFlow'
     },
     publisher: {
       '@type': 'Organization',
