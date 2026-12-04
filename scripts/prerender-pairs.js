@@ -260,7 +260,7 @@ for (const pair of POPULAR_PAIRS) {
   const toMeta = CURRENCY_META[pair.to] || {};
   const isCryptoPair = fromMeta.crypto || toMeta.crypto;
 
-  let specificFaqQuestion = `Do commercial banks charge hidden fees converting ${pair.from} to ${pair.to}?`;
+  let specificFaqQuestion = `What costs should I compare when converting ${pair.from} to ${pair.to}?`;
   let specificFaqAnswer = `Some providers include an exchange-rate spread in their quote or charge a separate fee. Check the final amount received and all charges before making a transfer.`;
 
   if (slug === 'usd-to-pkr') {
@@ -277,7 +277,7 @@ for (const pair of POPULAR_PAIRS) {
     specificFaqAnswer = `Using the indicative reference rate shown on this page of 1 USD = ${rateStr} BDT, 100 USD is approximately ${(100 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} BDT.`;
   } else if (slug === 'usd-to-mxn') {
     specificFaqQuestion = `¿Cuánto es 1 dólar a pesos mexicanos hoy?`;
-    specificFaqAnswer = `1 USD equivale a ${rateStr} MXN (pesos mexicanos) al tipo de cambio interbancario en tiempo real en CurrenFlow con cero comisiones ocultas.`;
+    specificFaqAnswer = `1 USD equivale a ${rateStr} MXN (pesos mexicanos) como referencia indicativa. Los bancos y proveedores de transferencias pueden ofrecer tipos de cambio diferentes y cobrar comisiones; confirma la cotización final.`;
   } else if (isCryptoPair) {
     specificFaqQuestion = `Does the ${pair.from}/${pair.to} price vary across exchanges?`;
     specificFaqAnswer = `Yes — because cryptocurrency trading is fragmented across decentralized order books, the quoted rate can differ slightly by venue. CurrenFlow provides a spot reference price retrieved from Coinbase when available.`;
@@ -456,7 +456,7 @@ for (const pair of POPULAR_PAIRS) {
         </section>
 
         <section id="quick-answer" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 16px; padding: 20px 24px; margin-bottom: 32px;">
-          <p style="margin: 0 0 8px 0; font-size: 1.125rem; color: #0f172a;"><strong>1 ${pair.from} = ${rateStr} ${pair.to}</strong> &mdash; ${RATES_LIVE ? `source update as of <time datetime="${AS_OF_ISO}">${AS_OF_HUMAN}</time>` : 'fallback reference value used because the relevant data provider was unavailable during this build'}.</p>
+          <p style="margin: 0 0 8px 0; font-size: 1.125rem; color: #0f172a;"><strong>1 ${pair.from} = ${rateStr} ${pair.to}</strong> &mdash; ${(isCryptoPair ? CRYPTO_RATES_LIVE : RATES_LIVE) ? (isCryptoPair ? 'Coinbase spot reference retrieved during this build' : `source update as of <time datetime="${AS_OF_ISO}">${AS_OF_HUMAN}</time>`) : 'fallback reference value used because the relevant data provider was unavailable during this build'}.</p>
           <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.6;">${isCryptoPair ? 'Prices vary slightly between exchanges and include spreads at withdrawal.' : 'Provider rates and fees vary. Check the final quote with your provider.'} Source: ${isCryptoPair ? (CRYPTO_RATES_LIVE ? 'Coinbase spot feed' : 'CurrenFlow fallback reference data') : (RATES_LIVE ? 'open.er-api.com' : 'CurrenFlow fallback reference data')}. Indicative rates only; not financial advice. <a href="/about" style="color: #2563eb;">How we get rates</a>.</p>
         </section>
 
