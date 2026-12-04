@@ -111,8 +111,8 @@ export const GuideArticlePage: React.FC<GuideArticlePageProps> = ({
                 MV
               </div>
               <div>
-                <div className="font-bold text-slate-900 text-sm">{article.author}</div>
-                <div className="text-[11px] text-slate-500">{article.authorRole}</div>
+                <div className="font-bold text-slate-900 text-sm">{article.author || 'CurrenFlow Editorial Team'}</div>
+                <div className="text-[11px] text-slate-500">{article.authorRole || 'Website team'}</div>
               </div>
             </div>
             {article.reviewer && (
@@ -244,7 +244,7 @@ export const GuideArticlePage: React.FC<GuideArticlePageProps> = ({
                 {article.author}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {article.authorBio}
+                {article.authorBio || 'This guide is maintained by the CurrenFlow website team and is intended for general educational purposes.'}
               </p>
               <div className="pt-3 border-t border-slate-100 flex items-center gap-2 text-[11px] text-slate-500">
                 <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
