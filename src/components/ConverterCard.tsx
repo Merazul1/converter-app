@@ -83,16 +83,32 @@ export const ConverterCard: React.FC<ConverterCardProps> = ({
               Live Currency Converter
             </h2>
             <p className="text-xs text-slate-500">
-              Real-time mid-market interbank exchange rate
+              Indicative mid-market reference rate
             </p>
           </div>
         </div>
 
         {/* Live status badge */}
         <div className="flex items-center gap-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            {ratesData?.source === 'live' ? 'Live Interbank Feed' : 'Real-Time Cache'}
+          <div
+            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${
+              ratesData?.source === 'fallback'
+                ? 'bg-amber-50 text-amber-800 border-amber-200'
+                : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            }`}
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${
+                ratesData?.source === 'fallback'
+                  ? 'bg-amber-500'
+                  : 'bg-emerald-500 animate-pulse'
+              }`}
+            ></span>
+            {ratesData?.source === 'live'
+              ? 'Live Reference Feed'
+              : ratesData?.source === 'fallback'
+              ? 'Offline Fallback (Indicative)'
+              : 'Cached Rate (30m TTL)'}
           </div>
           <button
             type="button"

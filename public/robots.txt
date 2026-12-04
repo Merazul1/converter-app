@@ -2,6 +2,10 @@
 User-agent: *
 Allow: /
 
+# Google AdSense crawler
+User-agent: Mediapartners-Google
+Allow: /
+
 # AI search / answer engines (they cite and link to the source)
 User-agent: OAI-SearchBot
 Allow: /

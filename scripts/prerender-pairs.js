@@ -557,7 +557,7 @@ for (const pair of POPULAR_PAIRS) {
           </div>
 
           <div style="margin-top: 24px; padding: 14px 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 12px; color: #64748b; line-height: 1.5;">
-            <strong>How We Get Rates &amp; Editorial Notice:</strong> Fiat rates are fetched from open.er-api.com and crypto spot rates from Coinbase; static pages rebuild daily at 02:15 UTC and the live app refreshes in your browser. Reviewed by <a href="/about#marcus-vance" style="color: #2563eb;">Marcus Vance</a> and <a href="/about#elena-rostova" style="color: #2563eb;">Elena Rostova, CFA</a>. Indicative only &mdash; not financial advice.
+            <strong>How We Get Rates &amp; Editorial Notice:</strong> Fiat rates are fetched from open.er-api.com and crypto spot rates from Coinbase; static pages rebuild daily at 02:15 UTC and the live app refreshes in your browser (with a 30-minute local cache). Maintained by the <a href="/about" style="color: #2563eb;">CurrenFlow Editorial Team</a>. Indicative reference rates only &mdash; not financial advice.
           </div>
         </section>
       </main>`;
@@ -714,16 +714,9 @@ for (const guide of GUIDES) {
     description: guide.summary,
     mainEntityOfPage: guideUrl,
     author: {
-      '@type': 'Person',
-      name: 'Marcus Vance',
-      jobTitle: 'Senior Foreign Exchange Analyst',
-      url: 'https://www.currenflow.com/about#marcus-vance'
-    },
-    editor: {
-      '@type': 'Person',
-      name: 'Elena Rostova, CFA',
-      jobTitle: 'Financial Markets Editor',
-      url: 'https://www.currenflow.com/about#elena-rostova'
+      '@type': 'Organization',
+      name: 'CurrenFlow Editorial Team',
+      url: 'https://www.currenflow.com/about'
     },
     publisher: {
       '@type': 'Organization',

@@ -81,39 +81,46 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onBackToHome }) => {
               <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
                 Privacy Policy
               </h1>
-              <p className="text-xs text-slate-400 mb-8">Effective Date: October 2026</p>
+              <p className="text-xs text-slate-400 mb-8">Effective Date: December 2026</p>
 
               <div className="space-y-6 text-sm sm:text-base">
                 <p>
-                  At <strong>CurrenFlow</strong> (accessible at <a href="https://www.currenflow.com/" className="text-blue-600 font-semibold underline">https://www.currenflow.com/</a>), your privacy is one of our primary priorities. This Privacy Policy document details the types of information recorded and collected by CurrenFlow and how we use it.
+                  At <strong>CurrenFlow</strong> (accessible at <a href="https://www.currenflow.com/" className="text-blue-600 font-semibold underline">https://www.currenflow.com/</a>), protecting visitor privacy is a core priority. This Privacy Policy explains what technical data is processed, which third-party services operate on the site, and your data protection rights.
                 </p>
 
                 <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">
-                  1. Information We Collect
+                  1. Information We Collect &amp; Server Logs
                 </h2>
                 <p>
-                  CurrenFlow is a free utility tool that does not require user registration or accounts. We do not collect names, phone numbers, home addresses, or banking details. All currency conversions occur client-side in your web browser.
+                  CurrenFlow does not require user registration or accounts, and we do not collect names, phone numbers, home addresses, or banking details. Conversions run directly in your browser. Standard technical request logs (such as IP address, browser type, and requested URLs) are processed automatically by our hosting provider (Vercel) and rate APIs (such as <code>open.er-api.com</code>) to deliver the service securely.
                 </p>
 
                 <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">
                   2. Cookies and Local Storage
                 </h2>
                 <p>
-                  Like most modern web applications, CurrenFlow uses cookies and local browser storage (localStorage) solely to remember your preferences (such as your recently selected currencies) and provide a faster experience on return visits.
+                  CurrenFlow uses browser <code>localStorage</code> to remember your selected currencies and cache exchange rates locally for up to 30 minutes to improve performance.
                 </p>
 
                 <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">
-                  3. Google DoubleClick DART Cookies & Third-Party Advertising
+                  3. Analytics &amp; Google AdSense Advertising
                 </h2>
                 <p>
-                  Google is a third-party vendor on our website. It uses cookies (such as DART cookies) to serve targeted advertisements based on user visits to currenflow.com and other websites across the internet. Visitors can choose to opt out of personalized DART cookies by visiting the Google Ads Privacy Policy at: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">https://policies.google.com/technologies/ads</a>.
+                  We use Ahrefs Web Analytics to understand aggregate site traffic and Google AdSense to display advertisements. Google and its partners may use cookies or device identifiers to serve personalized or non-personalized ads depending on your region and consent choices. Learn more or manage your ad settings at{' '}
+                  <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">
+                    Google Advertising Privacy &amp; Terms
+                  </a>{' '}
+                  and{' '}
+                  <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">
+                    Google Ad Settings
+                  </a>.
                 </p>
 
                 <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">
-                  4. GDPR & CCPA Compliance
+                  4. GDPR (EEA/UK) &amp; CCPA Compliance
                 </h2>
                 <p>
-                  Users located within the European Economic Area (EEA) and California (CCPA) retain full rights to request data access, correction, or opt out of non-essential tracking cookies.
+                  Users located in the European Economic Area (EEA), the United Kingdom, and California (CCPA) have rights under applicable law to request data access, correction, or deletion, or to opt out of personalized advertising cookies. Contact <strong>support@currenflow.com</strong> to submit a request.
                 </p>
 
                 <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">

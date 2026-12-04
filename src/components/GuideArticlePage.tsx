@@ -108,21 +108,19 @@ export const GuideArticlePage: React.FC<GuideArticlePageProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-slate-100 text-xs text-slate-500">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">
-                MV
+                CF
               </div>
               <div>
                 <div className="font-bold text-slate-900 text-sm">{article.author}</div>
                 <div className="text-[11px] text-slate-500">{article.authorRole}</div>
               </div>
             </div>
-            {article.reviewer && (
-              <div className="flex items-center gap-2 p-2 px-3 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px]">
-                <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
-                <span>
-                  Fact-checked by <strong className="text-slate-800">{article.reviewer}</strong> ({article.reviewerRole})
-                </span>
-              </div>
-            )}
+            <div className="flex items-center gap-2 p-2 px-3 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px]">
+              <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
+              <span>
+                Educational &amp; informational only — <a href="/about" className="text-blue-600 font-semibold hover:underline">View Methodology</a>
+              </span>
+            </div>
           </div>
         </div>
 
@@ -228,30 +226,20 @@ export const GuideArticlePage: React.FC<GuideArticlePageProps> = ({
           )}
         </div>
 
-        {/* Author Bio & Editorial Review Card */}
+        {/* Editorial & Data Notice Card */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs mb-8">
           <div className="flex flex-col sm:flex-row items-start gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-md shrink-0">
-              MV
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-base shadow-md shrink-0">
+              CF
             </div>
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-600">About the Author</span>
-                <span className="text-slate-300">•</span>
-                <span className="text-xs font-semibold text-slate-500">Forex &amp; Banking Specialist</span>
-              </div>
+              <div className="text-xs font-bold uppercase tracking-wider text-blue-600">Editorial &amp; Methodology Note</div>
               <h3 className="text-lg font-bold text-slate-900">
                 {article.author}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {article.authorBio}
+                This guide is maintained by the CurrenFlow editorial and engineering team for informational and educational purposes only. Exchange rate examples are illustrative and do not constitute financial, investment, or remittance advice.
               </p>
-              <div className="pt-3 border-t border-slate-100 flex items-center gap-2 text-[11px] text-slate-500">
-                <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
-                <span>
-                  Fact-checked by <strong>{article.reviewer}</strong> ({article.reviewerRole}). All fee comparisons and rate calculations are verified against public regulatory filings and live interbank market feeds.
-                </span>
-              </div>
             </div>
           </div>
         </div>

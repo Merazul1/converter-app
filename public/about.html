@@ -91,29 +91,29 @@
 
     <div class="grid">
       <div class="card">
-        <div class="card-title">Real-Time Aggregation</div>
-        <p class="card-text">Directly aggregated from European Central Bank (ECB) feeds and validated across secondary interbank liquidity networks.</p>
+        <div class="card-title">Fiat Rates (open.er-api.com)</div>
+        <p class="card-text">Fiat rates are fetched from open.er-api.com in USD base and cross-calculated (`toRate / fromRate`) with no retail markup added.</p>
       </div>
       <div class="card">
-        <div class="card-title">Zero Retail Markups</div>
-        <p class="card-text">We never alter, adjust, or inflate rates. What you see is the unfiltered mid-market rate accessible on institutional trading desks.</p>
+        <div class="card-title">Crypto Spot Benchmarks</div>
+        <p class="card-text">Static pair pages fetch BTC and ETH spot reference prices from Coinbase during daily builds at 02:15 UTC.</p>
       </div>
       <div class="card">
-        <div class="card-title">160+ Currencies Supported</div>
-        <p class="card-text">Comprehensive coverage across global fiat currencies, major emerging markets, and key digital assets.</p>
+        <div class="card-title">30-Minute Cache &amp; Fallback</div>
+        <p class="card-text">Rates are cached in your browser for 30 minutes and clearly labeled if cached or offline fallback data is shown.</p>
       </div>
       <div class="card">
-        <div class="card-title">100% Free Forever</div>
-        <p class="card-text">Zero registration required, zero fees, and no financial data collection. Conversions calculate instantly in your browser.</p>
+        <div class="card-title">Indicative Only</div>
+        <p class="card-text">All rates and fee examples are informational and educational only, not financial advice. Always confirm final quotes with your provider.</p>
       </div>
     </div>
 
     <h2>How We Calculate Exchange Rates</h2>
-    <p>CurrenFlow calculates exchange rates using the <strong>Mid-Market Rate</strong> (also known as the interbank rate or spot rate). Here is our multi-tiered verification standard:</p>
+    <p>CurrenFlow calculates indicative conversion amounts from the mid-market reference rate returned by <code>open.er-api.com</code>:</p>
     <ul>
-      <li><strong>Official Central Bank Reference Feeds:</strong> Primary benchmark data is synchronized daily against official rates published by the European Central Bank (ECB) and corresponding national monetary authorities.</li>
-      <li><strong>Commercial Interbank Cross-Checks:</strong> Real-time price actions from wholesale FX liquidity pools are referenced every few minutes to ensure accurate reflection of intraday market movements.</li>
-      <li><strong>Cross-Currency Triangular Arbitrage Checks:</strong> For exotic currency pairs without a direct trading market, rates are algorithmically routed through USD and EUR base pivots to prevent artificial discrepancies.</li>
+      <li><strong>Cross-Rate Formula:</strong> Every currency is retrieved relative to USD, and pairs are calculated as <code>Amount × (TargetRate / SourceRate)</code>.</li>
+      <li><strong>Daily Static Rebuilds:</strong> Pre-rendered currency pair pages rebuild daily at 02:15 UTC with the latest available rate and timestamp.</li>
+      <li><strong>Client-Side Privacy:</strong> Calculations run directly in your browser without requiring user accounts or payment details.</li>
     </ul>
 
     <div class="highlight-box">
@@ -128,19 +128,6 @@
       <li><strong>Verifiable Data Sources:</strong> All cost breakdowns and fee comparisons reference publicly available pricing disclosures, regulatory filings, and audited market averages.</li>
       <li><strong>Regular Editorial Reviews:</strong> Our guides are routinely reviewed and updated by financial researchers to reflect changing central bank policies, interest rate decisions, and international remittance trends.</li>
     </ul>
-
-    <h2>Editorial Leadership &amp; Financial Analysts</h2>
-    <p>Our educational guides, fee models, and market analyses are authored and reviewed by experienced financial professionals:</p>
-    <div class="grid">
-      <div class="card" id="marcus-vance">
-        <div class="card-title">Marcus Vance &mdash; Senior FX Analyst</div>
-        <p class="card-text">Over 10 years analyzing institutional FX liquidity and corporate cross-border payment corridors. Marcus breaks down retail bank markups so consumers never overpay on hidden spreads.</p>
-      </div>
-      <div class="card" id="elena-rostova">
-        <div class="card-title">Elena Rostova, CFA &mdash; Financial Markets Editor</div>
-        <p class="card-text">Chartered Financial Analyst (CFA) specializing in macroeconomic policy and currency quantitative analysis. Elena fact-checks all fee models and calculations against central bank data.</p>
-      </div>
-    </div>
 
     <h2>Contact Our Team</h2>
     <p>CurrenFlow is actively developed and maintained by a team of web developers and financial transparency advocates. We welcome user feedback, rate inquiries, and partnership proposals.</p>

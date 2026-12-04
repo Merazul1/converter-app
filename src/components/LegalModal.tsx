@@ -76,26 +76,26 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           {activeTab === 'privacy' && (
             <div>
               <h3 className="text-xl font-bold text-slate-900 mb-2">Privacy Policy</h3>
-              <p className="text-xs text-slate-400 mb-4">Last updated: October 2026</p>
+              <p className="text-xs text-slate-400 mb-4">Last updated: December 2026</p>
 
-              <h4 className="font-bold text-slate-800 text-sm mt-3">1. Information We Collect</h4>
+              <h4 className="font-bold text-slate-800 text-sm mt-3">1. Information We Collect &amp; Server Logs</h4>
               <p>
-                CurrenFlow (accessible at <strong className="text-slate-900">https://www.currenflow.com/</strong>) respects your privacy. We do not require visitors to register an account, and we never collect sensitive financial credentials, banking logins, or credit card numbers.
+                CurrenFlow (accessible at <strong className="text-slate-900">https://www.currenflow.com/</strong>) does not require accounts or collect banking logins or payment details. Standard technical request logs (IP address, browser type, requested URLs) are processed by our hosting provider (Vercel) and exchange-rate APIs (<code>open.er-api.com</code>).
               </p>
 
-              <h4 className="font-bold text-slate-800 text-sm mt-3">2. Cookies and Web Beacons</h4>
+              <h4 className="font-bold text-slate-800 text-sm mt-3">2. Local Storage &amp; Preferences</h4>
               <p>
-                Like any other website, CurrenFlow uses 'cookies'. These cookies are used to store information including visitors' preferences, such as previously selected currencies and conversion amounts, to optimize user experience.
+                CurrenFlow uses browser <code>localStorage</code> to remember your selected currencies and cache exchange rates locally for up to 30 minutes.
               </p>
 
-              <h4 className="font-bold text-slate-800 text-sm mt-3">3. Google DoubleClick DART Cookie & Third-Party Advertising</h4>
+              <h4 className="font-bold text-slate-800 text-sm mt-3">3. Analytics &amp; Google AdSense Advertising</h4>
               <p>
-                Google is one of our third-party vendors. It also uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to currenflow.com and other sites on the internet. Visitors may choose to decline the use of DART cookies by visiting the Google ad and content network Privacy Policy at: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">https://policies.google.com/technologies/ads</a>.
+                We use Ahrefs Web Analytics for aggregate traffic insights and Google AdSense to serve advertisements. Google and its partners may use cookies or identifiers to serve personalized or non-personalized ads depending on your region and consent choices. Manage preferences at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Google Advertising Privacy &amp; Terms</a> or <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Google Ad Settings</a>.
               </p>
 
-              <h4 className="font-bold text-slate-800 text-sm mt-3">4. GDPR & CCPA Rights</h4>
+              <h4 className="font-bold text-slate-800 text-sm mt-3">4. GDPR &amp; CCPA Rights</h4>
               <p>
-                If you reside in the European Economic Area (EEA) or California (CCPA), you possess standard data protection rights, including the right to request erasure, data restriction, or opt out of non-essential tracking cookies.
+                If you reside in the EEA, UK, or California (CCPA), you have rights to request data access, correction, erasure, or opt out of personalized ad cookies by contacting <strong className="text-slate-900">support@currenflow.com</strong>.
               </p>
             </div>
           )}

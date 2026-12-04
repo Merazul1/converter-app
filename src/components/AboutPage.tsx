@@ -101,43 +101,43 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <Database className="text-emerald-600" size={24} /> Data Sources &amp; Calculation Methodology
             </h2>
             <p className="text-slate-600 leading-relaxed mb-4">
-              Our real-time rates are aggregated from authoritative international financial institutions, open central banking networks, and global foreign exchange liquidity providers.
+              CurrenFlow displays indicative mid-market reference rates using public market data APIs so consumers can benchmark quotes before making a transfer.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
               <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
                 <div className="flex items-center gap-2 font-bold text-slate-900 mb-1 text-sm">
-                  <CheckCircle size={16} className="text-emerald-600" /> European Central Bank (ECB) Reference Feeds
+                  <CheckCircle size={16} className="text-emerald-600" /> Fiat Rates via open.er-api.com
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Daily official reference rates published by the European Central Bank across major world reserve currencies, ensuring strict compliance with regulatory benchmarks.
+                  Fiat currency rates are fetched from open.er-api.com (ExchangeRate-API open access) in USD base and converted via cross-rate division (`toRate / fromRate`).
                 </p>
               </div>
 
               <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
                 <div className="flex items-center gap-2 font-bold text-slate-900 mb-1 text-sm">
-                  <CheckCircle size={16} className="text-emerald-600" /> Real-Time Interbank Mid-Market Rates
+                  <CheckCircle size={16} className="text-emerald-600" /> Crypto Spot Benchmarks
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Live streaming quotations representing the exact mathematical midpoint between global buy and sell orders across international foreign exchange trading desks.
+                  Static pair pages fetch BTC and ETH spot reference prices from Coinbase (`api.coinbase.com`) during daily builds at 02:15 UTC.
                 </p>
               </div>
 
               <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
                 <div className="flex items-center gap-2 font-bold text-slate-900 mb-1 text-sm">
-                  <CheckCircle size={16} className="text-emerald-600" /> Multi-Source Automated Redundancy
+                  <CheckCircle size={16} className="text-emerald-600" /> 30-Minute Browser Cache &amp; Fallback
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Our servers validate price quotes across multiple independent financial market nodes every few minutes to prevent anomalies, exchange rate freezes, or data skew.
+                  In the browser, fetched rates are cached in localStorage for 30 minutes. If the API is unreachable, the app labels rates clearly as cached or offline fallback.
                 </p>
               </div>
 
               <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
                 <div className="flex items-center gap-2 font-bold text-slate-900 mb-1 text-sm">
-                  <CheckCircle size={16} className="text-emerald-600" /> Absolute Zero Retail Markups
+                  <CheckCircle size={16} className="text-emerald-600" /> Indicative Only (Not Financial Advice)
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Unlike commercial banking portals, CurrenFlow never adjusts, rounds up, or adds spreads to any displayed quotation. What you see is the true market baseline.
+                  CurrenFlow does not add a retail markup, but actual bank or transfer provider quotes will differ based on fees, spreads, and timing.
                 </p>
               </div>
             </div>
@@ -158,50 +158,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <li><strong>Fact-Checked Data:</strong> All fee comparisons and exchange rate calculations cite public fee disclosures, central bank data, and documented market averages.</li>
               <li><strong>Regular Auditing:</strong> Articles are reviewed and refreshed regularly to reflect shifting central bank monetary policies and regulatory changes.</li>
             </ul>
-          </div>
-
-          <hr className="border-slate-100" />
-
-          {/* Editorial Leadership & Analysts */}
-          <div>
-            <h2 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <Users className="text-indigo-600" size={24} /> Editorial Leadership &amp; Financial Analysts
-            </h2>
-            <p className="text-slate-600 leading-relaxed mb-6">
-              Our research, market guides, and exchange rate models are authored and reviewed by experienced financial professionals:
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div id="marcus-vance" className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-black text-base shadow-sm">
-                    MV
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900 text-base">Marcus Vance</h3>
-                    <div className="text-xs text-blue-600 font-semibold">Senior Foreign Exchange Analyst</div>
-                  </div>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Marcus spent over 10 years analyzing institutional FX liquidity, SWIFT correspondent banking networks, and treasury payment corridors. At CurrenFlow, he breaks down retail banking fees so consumers and businesses understand the true cost of converting money.
-                </p>
-              </div>
-
-              <div id="elena-rostova" className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center font-black text-base shadow-sm">
-                    ER
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900 text-base">Elena Rostova, CFA</h3>
-                    <div className="text-xs text-indigo-600 font-semibold">Financial Markets Editor</div>
-                  </div>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  A Chartered Financial Analyst (CFA) with a background in macroeconomic policy and currency quantitative analysis. Elena oversees editorial standards and fact-checks all fee models and exchange rate comparisons against public regulatory filings.
-                </p>
-              </div>
-            </div>
           </div>
 
           <hr className="border-slate-100" />
