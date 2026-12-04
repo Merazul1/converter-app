@@ -456,8 +456,8 @@ for (const pair of POPULAR_PAIRS) {
         </section>
 
         <section id="quick-answer" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 16px; padding: 20px 24px; margin-bottom: 32px;">
-          <p style="margin: 0 0 8px 0; font-size: 1.125rem; color: #0f172a;"><strong>1 ${pair.from} = ${rateStr} ${pair.to}</strong> &mdash; ${RATES_LIVE ? `mid-market rate as of <time datetime="${AS_OF_ISO}">${AS_OF_HUMAN}</time>` : 'indicative mid-market rate; use the live converter for the current figure'}.</p>
-          <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.6;">${isCryptoPair ? 'Prices vary slightly between exchanges and include spreads at withdrawal.' : 'Provider rates and fees vary. Check the final quote with your provider.'} Source: ${RATES_LIVE ? (isCryptoPair ? 'Coinbase spot feed' : 'open.er-api.com') : 'CurrenFlow benchmark data'}. Indicative rates only; not financial advice. <a href="/about" style="color: #2563eb;">How we get rates</a>.</p>
+          <p style="margin: 0 0 8px 0; font-size: 1.125rem; color: #0f172a;"><strong>1 ${pair.from} = ${rateStr} ${pair.to}</strong> &mdash; ${(isCryptoPair ? CRYPTO_RATES_LIVE : RATES_LIVE) ? (isCryptoPair ? 'Coinbase spot reference retrieved during this build' : `source update as of <time datetime="${AS_OF_ISO}">${AS_OF_HUMAN}</time>`) : 'fallback reference value used because the relevant data provider was unavailable during this build'}.</p>
+          <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.6;">${isCryptoPair ? 'Crypto spot prices and trading costs can differ by venue; confirm the final quote and trading costs with the exchange.' : 'Banks and transfer providers may offer different exchange rates and charge separate fees. Compare the final amount received and all charges.'} Source: ${isCryptoPair ? (CRYPTO_RATES_LIVE ? 'Coinbase spot feed' : 'CurrenFlow fallback reference data') : (RATES_LIVE ? 'open.er-api.com' : 'CurrenFlow fallback reference data')}. Indicative information only; not a transaction quote or financial advice. <a href="/about" style="color: #2563eb;">How we get rates</a>.</p>
         </section>
 
         <section style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); margin-bottom: 48px;">
@@ -543,7 +543,7 @@ const aboutBreadcrumbSchema = {
 const aboutExtraHead = `    <script type="application/ld+json">\n${JSON.stringify(aboutBreadcrumbSchema, null, 2)}\n    </script>`;
 const aboutSourcePath = path.join(distDir, 'about.html');
 let aboutHtml = fs.readFileSync(aboutSourcePath, 'utf8');
-aboutHtml = aboutHtml.replace('</head>', `${aboutExtraHead}\\n</head>`);
+aboutHtml = aboutHtml.replace('</head>', `${aboutExtraHead}\n</head>`);
 
 const aboutDir = path.join(distDir, 'about');
 if (!fs.existsSync(aboutDir)) {
@@ -580,7 +580,7 @@ const guidesBreadcrumbSchema = {
 const guidesExtraHead = `    <script type="application/ld+json">\n${JSON.stringify(guidesBreadcrumbSchema, null, 2)}\n    </script>`;
 const guidesSourcePath = path.join(distDir, 'guides.html');
 let guidesHtml = fs.readFileSync(guidesSourcePath, 'utf8');
-guidesHtml = guidesHtml.replace('</head>', `${guidesExtraHead}\\n</head>`);
+guidesHtml = guidesHtml.replace('</head>', `${guidesExtraHead}\n</head>`);
 
 const guidesDir = path.join(distDir, 'guides');
 if (!fs.existsSync(guidesDir)) {
