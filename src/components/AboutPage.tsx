@@ -72,7 +72,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             About CurrenFlow &amp; Our Exchange Rate Methodology
           </h1>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Democratizing real-time foreign exchange data so everyday consumers, travelers, expats, and businesses never overpay on hidden bank conversion spreads.
+            Helping visitors calculate currency conversions and understand indicative exchange-rate information.
           </p>
         </div>
 
@@ -83,13 +83,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <Award className="text-blue-600" size={24} /> Our Mission
             </h2>
             <p className="text-slate-600 leading-relaxed mb-4">
-              CurrenFlow was founded with a singular, resolute objective: <strong>complete transparency in foreign exchange rates</strong>.
+              CurrenFlow was created to make currency conversion easier to understand and use.
             </p>
             <p className="text-slate-600 leading-relaxed">
-              For decades, traditional commercial banking institutions, airport kiosks, and retail credit card networks have operated in an opaque pricing environment. By advertising "low fees" or "0% commission" while simultaneously inflating exchange rates with a 3% to 5% hidden markup, billions of dollars are quietly extracted from international travelers, students, freelance workers, and migrant families sending remittances back home.
+              Rates and fees vary between banks, exchange offices and money-transfer providers. Visitors should compare the final amount received and all disclosed charges before making a transaction.
             </p>
             <p className="text-slate-600 leading-relaxed mt-4">
-              CurrenFlow provides a real-time, independent, zero-markup benchmark. By exposing the true interbank mid-market exchange rate, we empower consumers to evaluate every transfer quote, challenge unreasonable bank fees, and keep their hard-earned money.
+              CurrenFlow displays indicative reference rates to help visitors understand currency values. These rates are not a promise of an executable transaction rate.
             </p>
           </div>
 
@@ -101,48 +101,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <Database className="text-emerald-600" size={24} /> Data Sources &amp; Calculation Methodology
             </h2>
             <p className="text-slate-600 leading-relaxed mb-4">
-              Our real-time rates are aggregated from authoritative international financial institutions, open central banking networks, and global foreign exchange liquidity providers.
+              Our currency data is retrieved from the external providers identified on the relevant conversion pages. Availability and update frequency depend on those providers.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-                <div className="flex items-center gap-2 font-bold text-slate-900 mb-1 text-sm">
-                  <CheckCircle size={16} className="text-emerald-600" /> European Central Bank (ECB) Reference Feeds
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Daily official reference rates published by the European Central Bank across major world reserve currencies, ensuring strict compliance with regulatory benchmarks.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-                <div className="flex items-center gap-2 font-bold text-slate-900 mb-1 text-sm">
-                  <CheckCircle size={16} className="text-emerald-600" /> Real-Time Interbank Mid-Market Rates
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Live streaming quotations representing the exact mathematical midpoint between global buy and sell orders across international foreign exchange trading desks.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-                <div className="flex items-center gap-2 font-bold text-slate-900 mb-1 text-sm">
-                  <CheckCircle size={16} className="text-emerald-600" /> Multi-Source Automated Redundancy
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Our servers validate price quotes across multiple independent financial market nodes every few minutes to prevent anomalies, exchange rate freezes, or data skew.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-                <div className="flex items-center gap-2 font-bold text-slate-900 mb-1 text-sm">
-                  <CheckCircle size={16} className="text-emerald-600" /> Absolute Zero Retail Markups
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Unlike commercial banking portals, CurrenFlow never adjusts, rounds up, or adds spreads to any displayed quotation. What you see is the true market baseline.
-                </p>
-              </div>
-            </div>
+            <p className="text-slate-600 leading-relaxed">Fiat reference rates are retrieved from open.er-api.com. Cryptocurrency spot prices are retrieved from Coinbase where available. The external providers determine their respective update schedules.</p>
           </div>
-
           <hr className="border-slate-100" />
 
           {/* Editorial Standards & Integrity */}
@@ -155,53 +118,26 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             </p>
             <ul className="space-y-2 text-sm text-slate-600 list-disc list-inside">
               <li><strong>Independent &amp; Objective:</strong> Our educational guides prioritize consumer transparency over financial institution marketing claims.</li>
-              <li><strong>Fact-Checked Data:</strong> All fee comparisons and exchange rate calculations cite public fee disclosures, central bank data, and documented market averages.</li>
-              <li><strong>Regular Auditing:</strong> Articles are reviewed and refreshed regularly to reflect shifting central bank monetary policies and regulatory changes.</li>
+              <li><strong>Source Attribution:</strong> Rate calculations identify the data provider used where that information is available.</li>
+              <li><strong>Corrections:</strong> Readers can report inaccuracies or request corrections by contacting support@currenflow.com.</li>
             </ul>
           </div>
 
           <hr className="border-slate-100" />
 
-          {/* Editorial Leadership & Analysts */}
+          {/* Editorial Standards & Integrity */}
           <div>
-            <h2 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <Users className="text-indigo-600" size={24} /> Editorial Leadership &amp; Financial Analysts
+            <h2 className="text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <Globe className="text-blue-600" size={24} /> Editorial Standards &amp; Educational Focus
             </h2>
-            <p className="text-slate-600 leading-relaxed mb-6">
-              Our research, market guides, and exchange rate models are authored and reviewed by experienced financial professionals:
+            <p className="text-slate-600 leading-relaxed mb-4">
+              CurrenFlow publishes educational information about currency conversion, exchange rates and international payments. Content is maintained by the CurrenFlow website team.
             </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div id="marcus-vance" className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-black text-base shadow-sm">
-                    MV
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900 text-base">Marcus Vance</h3>
-                    <div className="text-xs text-blue-600 font-semibold">Senior Foreign Exchange Analyst</div>
-                  </div>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Marcus spent over 10 years analyzing institutional FX liquidity, SWIFT correspondent banking networks, and treasury payment corridors. At CurrenFlow, he breaks down retail banking fees so consumers and businesses understand the true cost of converting money.
-                </p>
-              </div>
-
-              <div id="elena-rostova" className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center font-black text-base shadow-sm">
-                    ER
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900 text-base">Elena Rostova, CFA</h3>
-                    <div className="text-xs text-indigo-600 font-semibold">Financial Markets Editor</div>
-                  </div>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  A Chartered Financial Analyst (CFA) with a background in macroeconomic policy and currency quantitative analysis. Elena oversees editorial standards and fact-checks all fee models and exchange rate comparisons against public regulatory filings.
-                </p>
-              </div>
-            </div>
+            <ul className="space-y-2 text-sm text-slate-600 list-disc list-inside">
+              <li><strong>Clear Sources:</strong> Rate information is attributed to the data provider used for the relevant conversion.</li>
+              <li><strong>Indicative Rates:</strong> Displayed rates are reference information and may differ from rates offered by banks and transfer providers.</li>
+              <li><strong>Corrections:</strong> We welcome feedback and corrections at support@currenflow.com.</li>
+            </ul>
           </div>
 
           <hr className="border-slate-100" />
@@ -212,12 +148,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <Users className="text-indigo-600" size={24} /> Who We Are &amp; Contact Information
             </h2>
             <p className="text-slate-600 leading-relaxed mb-4">
-              CurrenFlow is developed and maintained by a dedicated group of software engineers and financial analysts passionate about open internet tools and fair global commerce. We do not require accounts, we do not store financial credentials, and our core calculator is 100% free forever.
+              CurrenFlow is a web-based currency conversion tool maintained by its website team. The converter does not require an account. Please review our Privacy Policy for information about browser storage, technical logs and third-party services.
             </p>
             <div className="p-5 rounded-2xl bg-blue-50/50 border border-blue-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <div className="text-sm font-bold text-slate-900">Have questions, feedback, or API partnership inquiries?</div>
-                <div className="text-xs text-slate-500 mt-0.5">Our support team responds within 24–48 hours.</div>
+                <div className="text-xs text-slate-500 mt-0.5">Contact us with questions, feedback or correction requests.</div>
               </div>
               <a
                 href="mailto:support@currenflow.com"
