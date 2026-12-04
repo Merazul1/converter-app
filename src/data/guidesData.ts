@@ -4,11 +4,11 @@ export interface GuideArticle {
   title: string;
   seoTitle?: string;
   subtitle: string;
-  author: string;
-  authorRole: string;
-  authorBio: string;
-  reviewer: string;
-  reviewerRole: string;
+  author?: string;
+  authorRole?: string;
+  authorBio?: string;
+  reviewer?: string;
+  reviewerRole?: string;
   date: string;
   readTime: string;
   category: 'Banking Fees' | 'Forex Education' | 'Global Economy' | 'Money Transfers';
@@ -40,11 +40,6 @@ export const GUIDES: GuideArticle[] = [
     title: 'The Hidden Cost of Foreign Exchange: How Commercial Banks Charge 3%–5% in Secret Markups',
     seoTitle: 'Hidden Bank Forex Fees: The 3%–5% Markup',
     subtitle: 'Why "Zero Commission" international money transfers often cost hundreds of dollars in hidden exchange rate spreads.',
-    author: 'Marcus Vance',
-    authorRole: 'Senior Foreign Exchange Analyst',
-    authorBio: 'Marcus spent over a decade analyzing institutional FX liquidity and cross-border payment corridors for corporate treasuries. At CurrenFlow, he breaks down retail banking fees so consumers never overpay on hidden markups.',
-    reviewer: 'Elena Rostova, CFA',
-    reviewerRole: 'Financial Markets Editor',
     date: 'November 24, 2026',
     readTime: '6 min read',
     category: 'Banking Fees',
@@ -113,11 +108,6 @@ export const GUIDES: GuideArticle[] = [
     title: 'Mid-Market vs. Retail Exchange Rates: A Complete Practical Guide',
     seoTitle: 'Mid-Market vs Retail Exchange Rates Guide',
     subtitle: 'Learn what the interbank rate is, why it represents the true value of money, and how retail quotes differ.',
-    author: 'Marcus Vance',
-    authorRole: 'Senior Foreign Exchange Analyst',
-    authorBio: 'Marcus spent over a decade analyzing institutional FX liquidity and cross-border payment corridors for corporate treasuries. At CurrenFlow, he breaks down retail banking fees so consumers never overpay on hidden markups.',
-    reviewer: 'Elena Rostova, CFA',
-    reviewerRole: 'Financial Markets Editor',
     date: 'November 24, 2026',
     readTime: '5 min read',
     category: 'Forex Education',
@@ -172,11 +162,6 @@ export const GUIDES: GuideArticle[] = [
     title: 'How Central Banks Influence Everyday Exchange Rates (Fed, ECB, BoE, RBI)',
     seoTitle: 'How Central Banks Impact Exchange Rates',
     subtitle: 'An accessible analysis of interest rates, monetary policy, and inflation, and how they dictate currency fluctuations.',
-    author: 'Marcus Vance',
-    authorRole: 'Senior Foreign Exchange Analyst',
-    authorBio: 'Marcus spent over a decade analyzing institutional FX liquidity and cross-border payment corridors for corporate treasuries. At CurrenFlow, he breaks down retail banking fees so consumers never overpay on hidden markups.',
-    reviewer: 'Elena Rostova, CFA',
-    reviewerRole: 'Financial Markets Editor',
     date: 'November 24, 2026',
     readTime: '7 min read',
     category: 'Global Economy',
@@ -229,11 +214,6 @@ export const GUIDES: GuideArticle[] = [
     title: 'Top 7 Costly Mistakes When Transferring Money Abroad (And How to Avoid Them)',
     seoTitle: '7 Costly Money Transfer Mistakes to Avoid',
     subtitle: 'From ATM Dynamic Currency Conversion to weekend bank spreads, avoid the pitfalls that drain your funds.',
-    author: 'Marcus Vance',
-    authorRole: 'Senior Foreign Exchange Analyst',
-    authorBio: 'Marcus spent over a decade analyzing institutional FX liquidity and cross-border payment corridors for corporate treasuries. At CurrenFlow, he breaks down retail banking fees so consumers never overpay on hidden markups.',
-    reviewer: 'Elena Rostova, CFA',
-    reviewerRole: 'Financial Markets Editor',
     date: 'November 24, 2026',
     readTime: '6 min read',
     category: 'Money Transfers',
@@ -288,11 +268,6 @@ export const GUIDES: GuideArticle[] = [
     title: 'Understanding Currency Pairs, Forex Spreads, and Pips: A Practical Reference',
     seoTitle: 'Currency Pairs, Forex Spreads & Pips',
     subtitle: 'Demystifying the foundational terminology used in currency conversion and foreign exchange markets.',
-    author: 'Marcus Vance',
-    authorRole: 'Senior Foreign Exchange Analyst',
-    authorBio: 'Marcus spent over a decade analyzing institutional FX liquidity and cross-border payment corridors for corporate treasuries. At CurrenFlow, he breaks down retail banking fees so consumers never overpay on hidden markups.',
-    reviewer: 'Elena Rostova, CFA',
-    reviewerRole: 'Financial Markets Editor',
     date: 'November 24, 2026',
     readTime: '5 min read',
     category: 'Forex Education',
