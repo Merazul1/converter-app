@@ -18,7 +18,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onBackToHome }) => {
     if (type === 'privacy') {
       document.title = 'Privacy Policy - CurrenFlow';
       if (metaDesc) {
-        metaDesc.setAttribute('content', 'Learn how CurrenFlow protects your privacy and personal data. Detailed policy on cookies, Google AdSense advertising, and user data rights.');
+        metaDesc.setAttribute('content', 'Read how CurrenFlow and its service providers handle browser storage, advertising technologies, search performance and privacy requests.');
       }
       if (canonical) {
         canonical.setAttribute('href', 'https://www.currenflow.com/privacy-policy');
@@ -78,50 +78,31 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onBackToHome }) => {
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 mb-4">
                 <ShieldCheck size={14} /> Legal Documentation
               </div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-                Privacy Policy
-              </h1>
-              <p className="text-xs text-slate-400 mb-8">Effective Date: October 2026</p>
-
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">Privacy Policy</h1>
+              <p className="text-xs text-slate-400 mb-8">Last updated: December 4, 2026</p>
               <div className="space-y-6 text-sm sm:text-base">
-                <p>
-                  At <strong>CurrenFlow</strong> (accessible at <a href="https://www.currenflow.com/" className="text-blue-600 font-semibold underline">https://www.currenflow.com/</a>), your privacy is one of our primary priorities. This Privacy Policy document details the types of information recorded and collected by CurrenFlow and how we use it.
-                </p>
-
-                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">
-                  1. Information We Collect
-                </h2>
-                <p>
-                  CurrenFlow is a free utility tool that does not require user registration or accounts. We do not collect names, phone numbers, home addresses, or banking details. All currency conversions occur client-side in your web browser.
-                </p>
-
-                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">
-                  2. Cookies and Local Storage
-                </h2>
-                <p>
-                  Like most modern web applications, CurrenFlow uses cookies and local browser storage (localStorage) solely to remember your preferences (such as your recently selected currencies) and provide a faster experience on return visits.
-                </p>
-
-                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">
-                  3. Google DoubleClick DART Cookies & Third-Party Advertising
-                </h2>
-                <p>
-                  Google is a third-party vendor on our website. It uses cookies (such as DART cookies) to serve targeted advertisements based on user visits to currenflow.com and other websites across the internet. Visitors can choose to opt out of personalized DART cookies by visiting the Google Ads Privacy Policy at: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">https://policies.google.com/technologies/ads</a>.
-                </p>
-
-                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">
-                  4. GDPR & CCPA Compliance
-                </h2>
-                <p>
-                  Users located within the European Economic Area (EEA) and California (CCPA) retain full rights to request data access, correction, or opt out of non-essential tracking cookies.
-                </p>
-
-                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">
-                  5. Contact Us
-                </h2>
-                <p>
-                  If you have questions regarding this Privacy Policy, contact us by email at: <strong className="text-slate-900">support@currenflow.com</strong>.
-                </p>
+                <p>This policy explains how CurrenFlow handles information when visitors use the currency conversion website. Please also review the privacy notices of external providers identified below.</p>
+                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">1. Website use and information</h2>
+                <p>CurrenFlow does not require account registration for currency conversions. Conversion calculations are performed in the visitor's browser. Hosting and security providers may process technical information such as IP address, request details, browser information and server logs to deliver and protect the service.</p>
+                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">2. Browser storage and preferences</h2>
+                <p>The website may use browser storage, including localStorage, to remember selected currencies or interface preferences. Visitors can clear browser storage through their browser controls.</p>
+                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">3. Advertising and Google AdSense</h2>
+                <p>CurrenFlow includes Google AdSense advertising tags. Google and its advertising partners may use cookies or similar technologies to deliver, measure and personalize advertisements, including based on a visitor's prior visits to this website or other websites, subject to applicable settings and consent requirements.</p>
+                <p>Visitors can manage personalized advertising settings through <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Google Ads Settings</a> and read <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Google's advertising technology information</a>.</p>
+                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">4. Search performance tools</h2>
+                <p>CurrenFlow uses Google Search Console to monitor aggregated search performance and technical search visibility, including search queries, impressions, clicks and indexing information. Search Console is not used as an individual visitor analytics dashboard.</p>
+                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">5. External data providers</h2>
+                <p>Currency information is retrieved from external providers. The current build uses open.er-api.com for fiat reference rates and Coinbase for cryptocurrency spot prices where available. Their respective service and privacy terms apply to their processing.</p>
+                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">6. Third-party services</h2>
+                <p>Third-party services used to host, secure, operate, advertise on or provide data to the website may process information as needed to provide their services. CurrenFlow does not control the independent practices of these providers.</p>
+                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">7. Privacy choices and requests</h2>
+                <p>Privacy rights depend on the visitor's location and applicable law. Where applicable, visitors may request access, correction or deletion of personal information by contacting CurrenFlow. We may need to verify a request and may retain information where the law permits or requires it.</p>
+                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">8. Children's privacy</h2>
+                <p>CurrenFlow is a general-purpose currency information tool and is not designed to knowingly collect personal information from children. Contact us if you believe a child has submitted personal information through the website.</p>
+                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">9. Policy updates</h2>
+                <p>This policy may be updated when website features, service providers or legal requirements change. The date above indicates when this version was last updated.</p>
+                <h2 className="text-xl font-bold text-slate-900 pt-4 border-t border-slate-100">10. Contact</h2>
+                <p>For privacy questions or requests, contact <strong className="text-slate-900">support@currenflow.com</strong>.</p>
               </div>
             </div>
           )}
