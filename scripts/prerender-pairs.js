@@ -595,6 +595,7 @@ const GUIDES = [
   {
     slug: 'hidden-bank-exchange-rate-fees',
     title: 'Understanding Currency Conversion Fees and Exchange-Rate Spreads | CurrenFlow',
+    datePublished: '2026-12-04',
     summary: 'Learn how to compare reference rates, provider quotes, explicit fees and final amounts.'
   },
   {
@@ -666,7 +667,7 @@ for (const guide of GUIDES) {
         url: 'https://www.currenflow.com/favicon.svg'
       }
     },
-    datePublished: '2026-10-18',
+    datePublished: guide.datePublished || '2026-10-18',
     dateModified: AS_OF_ISO
   };
 
