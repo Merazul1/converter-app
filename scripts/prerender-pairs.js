@@ -265,16 +265,16 @@ for (const pair of POPULAR_PAIRS) {
 
   if (slug === 'usd-to-pkr') {
     specificFaqQuestion = `How much is 60,000 USD in Pakistani Rupees?`;
-    specificFaqAnswer = `Using the indicative reference rate shown on this page of 1 USD = ${rateStr} PKR, 60,000 USD is approximately ${(60000 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} PKR.`;
+    specificFaqAnswer = `Using the indicative reference rate shown on this page, 1 USD = ${rateStr} PKR, 60,000 USD is approximately ${(60000 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} PKR.`;
   } else if (slug === 'usd-to-jpy') {
     specificFaqQuestion = `How much is 4,200 USD in Japanese Yen?`;
-    specificFaqAnswer = `Using the indicative reference rate shown on this page of 1 USD = ${rateStr} JPY, 4,200 USD is approximately ${(4200 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} JPY.`;
+    specificFaqAnswer = `Using the indicative reference rate shown on this page, 1 USD = ${rateStr} JPY, 4,200 USD is approximately ${(4200 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} JPY.`;
   } else if (slug === 'usd-to-inr') {
     specificFaqQuestion = `How much is 1,000 USD in Indian Rupees?`;
-    specificFaqAnswer = `Using the indicative reference rate shown on this page of 1 USD = ${rateStr} INR, 1,000 USD is approximately ${(1000 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} INR.`;
+    specificFaqAnswer = `Using the indicative reference rate shown on this page, 1 USD = ${rateStr} INR, 1,000 USD is approximately ${(1000 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} INR.`;
   } else if (slug === 'usd-to-bdt') {
     specificFaqQuestion = `How much is 100 USD in Bangladeshi Taka (BDT)?`;
-    specificFaqAnswer = `Using the indicative reference rate shown on this page of 1 USD = ${rateStr} BDT, 100 USD is approximately ${(100 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} BDT.`;
+    specificFaqAnswer = `Using the indicative reference rate shown on this page, 1 USD = ${rateStr} BDT, 100 USD is approximately ${(100 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} BDT.`;
   } else if (slug === 'usd-to-mxn') {
     specificFaqQuestion = `¿Cuánto es 1 dólar a pesos mexicanos hoy?`;
     specificFaqAnswer = `1 USD equivale a ${rateStr} MXN (pesos mexicanos) como referencia indicativa. Los bancos y proveedores de transferencias pueden ofrecer tipos de cambio diferentes y cobrar comisiones; confirma la cotización final.`;
@@ -289,7 +289,7 @@ for (const pair of POPULAR_PAIRS) {
     mainEntity: [
       {
         '@type': 'Question',
-        name: `What is 1 ${pair.from} to ${pair.to} today?`,
+        name: `What is the indicative ${pair.from} to ${pair.to} conversion?`,
         acceptedAnswer: {
           '@type': 'Answer',
           text: `1 ${fromName} (${pair.from}) equals ${rateStr} ${toName} (${pair.to}) at the indicative reference exchange rate.`
@@ -480,7 +480,7 @@ for (const pair of POPULAR_PAIRS) {
           <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-bottom: 16px;">Frequently Asked Questions: ${pair.from} to ${pair.to}</h3>
           <div style="display: flex; flex-direction: column; gap: 12px;">
             <div style="padding: 16px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
-              <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700; color: #0f172a;">What is 1 ${pair.from} to ${pair.to} today?</h4>
+              <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700; color: #0f172a;">What is the indicative ${pair.from} to ${pair.to} conversion?</h4>
               <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">1 ${fromName} (${pair.from}) equals ${rateStr} ${toName} (${pair.to}) at the indicative reference exchange rate on CurrenFlow.</p>
             </div>
             <div style="padding: 16px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
@@ -519,8 +519,8 @@ console.log(`✓ Pre-rendered all ${POPULAR_PAIRS.length} currency pair pages wi
 // 2. Pre-render About Us Page with Breadcrumbs
 console.log('Pre-rendering /about page...');
 const aboutUrl = 'https://www.currenflow.com/about';
-const aboutTitle = 'About Us & Methodology | CurrenFlow';
-const aboutDesc = 'CurrenFlow provides transparent mid-market exchange rates, central bank methodology, and consumer-first financial tools.';
+const aboutTitle = 'About CurrenFlow & Exchange-Rate Methodology | CurrenFlow';
+const aboutDesc = 'Learn what CurrenFlow offers, how its currency conversion information is sourced, and how to contact the website team.';
 
 const aboutBreadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -541,7 +541,9 @@ const aboutBreadcrumbSchema = {
   ]
 };
 const aboutExtraHead = `    <script type="application/ld+json">\n${JSON.stringify(aboutBreadcrumbSchema, null, 2)}\n    </script>`;
-const aboutHtml = renderPage(aboutUrl, aboutTitle, aboutDesc, aboutExtraHead);
+const aboutSourcePath = path.join(distDir, 'about.html');
+let aboutHtml = fs.readFileSync(aboutSourcePath, 'utf8');
+aboutHtml = aboutHtml.replace('</head>', `${aboutExtraHead}\n</head>`);
 
 const aboutDir = path.join(distDir, 'about');
 if (!fs.existsSync(aboutDir)) {
@@ -554,8 +556,8 @@ console.log('✓ Pre-rendered /about and about.html');
 // 3. Pre-render Guides Knowledge Base Hub Page with Breadcrumbs
 console.log('Pre-rendering /guides hub page...');
 const guidesUrl = 'https://www.currenflow.com/guides';
-const guidesTitle = 'Forex & Currency Transfer Guides | CurrenFlow';
-const guidesDesc = 'Expert foreign exchange guides: avoid hidden commercial bank markups, understand central bank rates, and save on global transfers.';
+const guidesTitle = 'Currency Conversion Guides | CurrenFlow';
+const guidesDesc = 'Educational guides about currency conversion, exchange-rate references, provider fees and international payments.';
 
 const guidesBreadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -576,7 +578,9 @@ const guidesBreadcrumbSchema = {
   ]
 };
 const guidesExtraHead = `    <script type="application/ld+json">\n${JSON.stringify(guidesBreadcrumbSchema, null, 2)}\n    </script>`;
-const guidesHtml = renderPage(guidesUrl, guidesTitle, guidesDesc, guidesExtraHead);
+const guidesSourcePath = path.join(distDir, 'guides.html');
+let guidesHtml = fs.readFileSync(guidesSourcePath, 'utf8');
+guidesHtml = guidesHtml.replace('</head>', `${guidesExtraHead}\n</head>`);
 
 const guidesDir = path.join(distDir, 'guides');
 if (!fs.existsSync(guidesDir)) {
@@ -590,13 +594,13 @@ console.log('✓ Pre-rendered /guides and guides.html');
 const GUIDES = [
   {
     slug: 'hidden-bank-exchange-rate-fees',
-    title: 'Hidden Bank Forex Fees: The 3%–5% Markup | CurrenFlow',
-    summary: 'How commercial banks charge 3%–5% in hidden exchange rate markups and practical strategies to eliminate foreign transaction fees on transfers.'
+    title: 'Understanding Currency Conversion Fees and Exchange-Rate Spreads | CurrenFlow',
+    summary: 'Learn how to compare reference rates, provider quotes, explicit fees and final amounts.'
   },
   {
     slug: 'mid-market-vs-retail-exchange-rates',
     title: 'Mid-Market vs Retail Exchange Rates Guide | CurrenFlow',
-    summary: 'Understand the difference between the true mid-market exchange rate and retail markups quoted by banks, airport kiosks, and cards.'
+    summary: 'Learn what the mid-market reference rate means and how customer rates and provider fees can differ.'
   },
   {
     slug: 'how-central-banks-impact-forex',
