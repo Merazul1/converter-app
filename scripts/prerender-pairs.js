@@ -87,22 +87,7 @@ const CURRENCY_META = {
   ETH: { issuer: 'no central authority — it is a decentralized network', region: 'a global peer-to-peer network', crypto: true }
 };
 
-const PAIR_CONTEXT = {
-  'usd-inr': 'the highest-volume remittance corridor in the world, heavily driven by NRIs, technology professionals, and students. Inflows are governed by Reserve Bank of India (RBI) guidelines, where commercial banks typically add a 2% to 3.5% hidden markup on inward wires unless negotiated or sent via digital specialist rails',
-  'usd-bdt': 'a vital remittance corridor for the Bangladeshi diaspora. Inward remittances routed through formal banking channels qualify for the Bangladesh Government 2.5% cash incentive (Pranodona), making real-time rate transparency critical to maximize payouts in Taka',
-  'usd-pkr': 'one of the most active expatriate transfer corridors, linked to overseas workers across North America and the GCC. Remittance efficiency depends on comparing State Bank of Pakistan (SBP) interbank rates against open-market kerb rates and utilizing Roshan Digital Accounts (RDA)',
-  'usd-mxn': 'the highest-volume bilateral corridor in the Americas. Billions in remittances move monthly between the US and Mexico, where commercial bank transfer spreads and retail pickup commissions (OXXO, Elektra) frequently differ by 3% to 6%',
-  'usd-cny': 'a foundational trade corridor closely tracked by global supply chains, e-commerce importers, and corporate treasuries under People\'s Bank of China (PBOC) daily reference rate fixings',
-  'usd-aed': 'pegged at 3.6725 AED per USD by the Central Bank of the UAE. Because the official peg is fixed, retail fees or spreads wider than 0.25% represent pure financial intermediary markup',
-  'usd-sar': 'pegged at 3.75 SAR per USD by the Saudi Central Bank (SAMA). Spreads applied by local banks and remittance outlets should be closely audited against this official fixed parity',
-  'eur-gbp': 'one of the world\'s most actively traded regional currency pairs, reflecting continuous cross-Channel commerce and interest rate differentials between the ECB in Frankfurt and the Bank of England in London',
-  'gbp-eur': 'heavily traded by UK travelers, expats residing in continental Europe, and cross-border businesses navigating sterling-euro fluctuations',
-  'usd-cad': 'often referred to on institutional trading floors as "The Loonie", this corridor tracks North American energy exports, cross-border automotive supply chains, and Bank of Canada monetary policy',
-  'usd-aud': 'known as "The Aussie", this major currency pair reflects global commodity demand (iron ore, coal, LNG), Asian trade cycles, and Reserve Bank of Australia cash rate decisions',
-  'usd-jpy': 'one of the most liquid currency pairs on earth ("The Ninja"), driven by the Bank of Japan\'s monetary framework and global carry-trade dynamics',
-  'usd-btc': 'tracked globally as the core pricing benchmark for Bitcoin in US dollar terms, with spot liquidity consolidated across major institutional exchanges',
-  'btc-usd': 'the institutional quotation standard used by market participants and financial institutions to value Bitcoin holdings in fiat US dollars'
-};
+const PAIR_CONTEXT = {};
 
 const BENCHMARK_RATES = {
   USD: 1.0,
@@ -133,6 +118,7 @@ const BENCHMARK_RATES = {
 // ---- GEO: live build-time rates (falls back to the static benchmarks above) ----
 const BUILD_TIME = new Date();
 let RATES_LIVE = false;
+let CRYPTO_RATES_LIVE = false;
 let RATES_AS_OF = BUILD_TIME;
 let BTC_USD = 68000; // fallback only; overwritten when the live price loads
 
@@ -164,6 +150,7 @@ try {
     BTC_USD = btcPrice;
     BENCHMARK_RATES.BTC = 1 / btcPrice;
     BENCHMARK_RATES.ETH = 1 / ethPrice;
+    CRYPTO_RATES_LIVE = true;
     console.log('✓ Loaded live BTC/ETH prices');
   }
 } catch (err) {
@@ -218,55 +205,11 @@ function getRateStr(pair, estRate) {
 }
 
 function getPairTitle(pair, rateStr) {
-  if (pair.from === 'USD' && pair.to === 'PKR') {
-    return `1 USD = ${rateStr} PKR: Live Dollar to Rupee Rate | CurrenFlow`;
-  }
-  if (pair.from === 'USD' && pair.to === 'EUR') {
-    return `1 USD = ${rateStr} EUR: Live Dollar to Euro Rate | CurrenFlow`;
-  }
-  if (pair.from === 'USD' && pair.to === 'INR') {
-    return `1 USD = ${rateStr} INR: Live Dollar to Rupee Rate | CurrenFlow`;
-  }
-  if (pair.from === 'USD' && pair.to === 'BDT') {
-    return `1 USD = ${rateStr} BDT: Live Dollar to Taka Rate | CurrenFlow`;
-  }
-  if (pair.from === 'USD' && pair.to === 'JPY') {
-    return `1 USD = ${rateStr} JPY: Live Dollar to Yen Rate | CurrenFlow`;
-  }
-  if (pair.from === 'USD' && pair.to === 'MXN') {
-    return `1 USD = ${rateStr} MXN: Dólar a Peso Mexicano | CurrenFlow`;
-  }
-  if (pair.from === 'CAD' && pair.to === 'USD') {
-    return `1 CAD = ${rateStr} USD: Live Canadian Dollar Rate | CurrenFlow`;
-  }
-
-  let title = pair.to === 'BTC'
-    ? `${pair.from} to ${pair.to} Live: Real-Time Bitcoin Price | CurrenFlow`
-    : pair.from === 'BTC'
-    ? `BTC to USD: 1 BTC = ${rateStr} USD Live Price | CurrenFlow`
-    : `${pair.from} to ${pair.to}: 1 ${pair.from} = ${rateStr} ${pair.to} Live Rate | CurrenFlow`;
-
-  if (title.length > 60) {
-    title = `${pair.from} to ${pair.to}: 1 ${pair.from} = ${rateStr} ${pair.to} | CurrenFlow`;
-  }
-  if (title.length > 60) {
-    title = `${pair.from}/${pair.to}: 1 ${pair.from} = ${rateStr} ${pair.to} | CurrenFlow`;
-  }
-  if (title.length < 50) {
-    title = `${pair.from} to ${pair.to} Today: 1 ${pair.from} = ${rateStr} ${pair.to} Rate | CurrenFlow`;
-  }
-  return title;
+  return `${pair.from} to ${pair.to} Exchange Rate: 1 ${pair.from} = ${rateStr} ${pair.to} | CurrenFlow`;
 }
 
 function getPairDesc(pair, rateStr) {
-  let desc = `Live ${pair.from} to ${pair.to} exchange rate: 1 ${pair.from} = ${rateStr} ${pair.to}. Free instant currency calculator, conversion tables, and bank fee comparisons.`;
-  if (desc.length > 155) {
-    desc = `Live ${pair.from} to ${pair.to} rate: 1 ${pair.from} = ${rateStr} ${pair.to}. Free instant currency calculator, conversion tables, and bank fee comparisons.`;
-  }
-  if (desc.length > 155) {
-    desc = `Live ${pair.from} to ${pair.to} rate: 1 ${pair.from} = ${rateStr} ${pair.to}. Free currency calculator, tables, and bank fee comparisons.`;
-  }
-  return desc;
+  return `Indicative ${pair.from} to ${pair.to} conversion reference: 1 ${pair.from} = ${rateStr} ${pair.to}. Calculate common amounts and review the rate source and limitations.`;
 }
 
 console.log(`Pre-rendering ${POPULAR_PAIRS.length} popular currency pair pages with corridor-specific rates and clean HTML...`);
@@ -318,26 +261,26 @@ for (const pair of POPULAR_PAIRS) {
   const isCryptoPair = fromMeta.crypto || toMeta.crypto;
 
   let specificFaqQuestion = `Do commercial banks charge hidden fees converting ${pair.from} to ${pair.to}?`;
-  let specificFaqAnswer = `Yes, traditional retail banks typically add a provider fees or spreads on foreign exchange rates. See our guide to hidden bank fees: https://www.currenflow.com/guides/hidden-bank-exchange-rate-fees`;
+  let specificFaqAnswer = `Some providers include an exchange-rate spread in their quote or charge a separate fee. Check the final amount received and all charges before making a transfer.`;
 
   if (slug === 'usd-to-pkr') {
     specificFaqQuestion = `How much is 60,000 USD in Pakistani Rupees?`;
-    specificFaqAnswer = `At today's live mid-market rate of 1 USD = ${rateStr} PKR, 60,000 USD is approximately ${(60000 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} PKR.`;
+    specificFaqAnswer = `Using the indicative reference rate shown on this page of 1 USD = ${rateStr} PKR, 60,000 USD is approximately ${(60000 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} PKR.`;
   } else if (slug === 'usd-to-jpy') {
     specificFaqQuestion = `How much is 4,200 USD in Japanese Yen?`;
-    specificFaqAnswer = `At today's live mid-market rate of 1 USD = ${rateStr} JPY, 4,200 USD is approximately ${(4200 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} JPY.`;
+    specificFaqAnswer = `Using the indicative reference rate shown on this page of 1 USD = ${rateStr} JPY, 4,200 USD is approximately ${(4200 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} JPY.`;
   } else if (slug === 'usd-to-inr') {
     specificFaqQuestion = `How much is 1,000 USD in Indian Rupees?`;
-    specificFaqAnswer = `At today's live mid-market rate of 1 USD = ${rateStr} INR, 1,000 USD is approximately ${(1000 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} INR.`;
+    specificFaqAnswer = `Using the indicative reference rate shown on this page of 1 USD = ${rateStr} INR, 1,000 USD is approximately ${(1000 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} INR.`;
   } else if (slug === 'usd-to-bdt') {
     specificFaqQuestion = `How much is 100 USD in Bangladeshi Taka (BDT)?`;
-    specificFaqAnswer = `At today's live mid-market rate of 1 USD = ${rateStr} BDT, 100 USD is approximately ${(100 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} BDT.`;
+    specificFaqAnswer = `Using the indicative reference rate shown on this page of 1 USD = ${rateStr} BDT, 100 USD is approximately ${(100 * estRate).toLocaleString('en-US', { maximumFractionDigits: 0 })} BDT.`;
   } else if (slug === 'usd-to-mxn') {
     specificFaqQuestion = `¿Cuánto es 1 dólar a pesos mexicanos hoy?`;
     specificFaqAnswer = `1 USD equivale a ${rateStr} MXN (pesos mexicanos) al tipo de cambio interbancario en tiempo real en CurrenFlow con cero comisiones ocultas.`;
   } else if (isCryptoPair) {
     specificFaqQuestion = `Does the ${pair.from}/${pair.to} price vary across exchanges?`;
-    specificFaqAnswer = `Yes — because cryptocurrency trading is fragmented across decentralized order books, the quoted rate can differ slightly by venue. CurrenFlow provides a real-time consolidated mid-market benchmark price.`;
+    specificFaqAnswer = `Yes — because cryptocurrency trading is fragmented across decentralized order books, the quoted rate can differ slightly by venue. CurrenFlow provides a spot reference price retrieved from Coinbase when available.`;
   }
 
   const faqSchema = {
@@ -406,8 +349,8 @@ for (const pair of POPULAR_PAIRS) {
       : `${fromName} is issued by ${fromMeta.issuer || 'its national authority'} (${fromMeta.region || pair.from}), while ${toName} is issued by ${toMeta.issuer || 'its national authority'} (${toMeta.region || pair.to}).`;
 
     const bankFeeLine = isCryptoPair
-      ? `Crypto exchanges typically widen the spread around ${pair.from}/${pair.to} rather than charging a flat fee, so the quoted price often already includes a 1%–3% spread before withdrawal costs.`
-      : `When converting funds between ${fromMeta.region || fromName} and ${toMeta.region || toName}, high-street commercial banks routinely add a provider fees or spreads on top of the mid-market rate. Review our <a href="/guides/hidden-bank-exchange-rate-fees" style="color: #2563eb; font-weight: 600; text-decoration: underline;">guide to hidden bank fees</a> to see how retail quotes compare to the true interbank baseline.`;
+      ? `Crypto spot prices and trading costs can differ by venue. Confirm the execution price, trading fees, network fees and withdrawal charges with the exchange.`
+      : `Banks and transfer providers may offer different exchange rates and charge separate fees. Compare the final amount received and all charges before completing a transaction.`;
 
     // Amounts table with searched queries
     let sampleAmounts = [1, 5, 10, 25, 50, 100, 250, 500, 1000, 5000];
@@ -432,17 +375,13 @@ for (const pair of POPULAR_PAIRS) {
 
     const tableRows = sampleAmounts.map(amt => {
       const conv = amt * estRate;
-      const bankVal = conv * 0.965;
-      const saveVal = conv - bankVal;
       const toCrypto = (CURRENCY_META[pair.to] || {}).crypto;
       const fromCrypto = (CURRENCY_META[pair.from] || {}).crypto;
       return `
                 <tr style="border-bottom: 1px solid #f1f5f9;">
                   <td style="padding: 10px 12px; font-weight: 600; color: #1e293b;">${formatNum(amt, fromCrypto)} ${pair.from}</td>
                   <td style="padding: 10px 12px; color: #2563eb; font-weight: 700;">${formatNum(conv, toCrypto)} ${pair.to}</td>
-                  <td style="padding: 10px 12px; color: #64748b;">${formatNum(bankVal, toCrypto)} ${pair.to}</td>
-                  <td style="padding: 10px 12px; color: #16a34a; font-weight: 600;">+${formatNum(saveVal, toCrypto)} ${pair.to}</td>
-                </tr>`;
+                  </tr>`;
     }).join('');
 
     const inverseRate = estRate > 0 ? 1 / estRate : 1;
@@ -460,16 +399,14 @@ for (const pair of POPULAR_PAIRS) {
 
     const amountsTableHtml = `
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
-            <h3 style="font-size: 1.125rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 6px;">Convert ${fromName} to ${toName} &mdash; Popular Amounts &amp; Bank Fee Comparison</h3>
+            <h3 style="font-size: 1.125rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 6px;">Convert ${fromName} to ${toName} &mdash; Example Amounts</h3>
             <p style="color: #64748b; font-size: 13px; margin-top: 0; margin-bottom: 14px;">Illustrative conversion totals using the reference rate. Actual provider quotes may differ and may include fees or spreads.</p>
             <div style="overflow-x: auto;">
               <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
                 <thead>
                   <tr style="border-bottom: 2px solid #e2e8f0; color: #475569; background: #f8fafc;">
                     <th style="padding: 10px 12px;">Amount (${pair.from})</th>
-                    <th style="padding: 10px 12px;">CurrenFlow Live Mid-Market</th>
-                    <th style="padding: 10px 12px;">Illustrative reference amount (not a provider quote)</th>
-                    <th style="padding: 10px 12px;">Estimated Savings</th>
+                    <th style="padding: 10px 12px;">Indicative conversion (${pair.to})</th>
                   </tr>
                 </thead>
                 <tbody>${tableRows}
@@ -500,7 +437,7 @@ for (const pair of POPULAR_PAIRS) {
             <li><a href="/guides/understanding-currency-pairs-forex-spreads" style="color: #2563eb; font-weight: 600;">Currency Pairs, Spreads &amp; Pips</a> &mdash; How base/quote pricing and bid-ask liquidity work.</li>
           </ul>`
       : `<ul style="margin: 0; padding-left: 20px; color: #475569; font-size: 13px; line-height: 1.8;">
-            <li><a href="/guides/hidden-bank-exchange-rate-fees" style="color: #2563eb; font-weight: 600;">How Commercial Banks Hide 3%&ndash;5% Markup Fees</a> &mdash; Real ${pair.from}/${pair.to} spread math and how to spot it.</li>
+            <li><a href="/guides/hidden-bank-exchange-rate-fees" style="color: #2563eb; font-weight: 600;">Understanding Currency Conversion Fees</a> &mdash; What to check when comparing exchange rates and provider fees.</li>
             <li><a href="/guides/how-central-banks-impact-forex" style="color: #2563eb; font-weight: 600;">How Central Banks (${fromMeta.issuer || 'Fed'} &amp; ${toMeta.issuer || 'Central Banks'}) Impact Rates</a> &mdash; Interest rates and inflation drivers.</li>
             <li><a href="/guides/international-money-transfer-mistakes" style="color: #2563eb; font-weight: 600;">7 Costly Money Transfer Mistakes to Avoid</a> &mdash; Dynamic Currency Conversion, weekend spreads, and SWIFT fees.</li>
           </ul>`;
@@ -514,13 +451,13 @@ for (const pair of POPULAR_PAIRS) {
         </nav>
 
         <section style="text-align: center; margin-bottom: 48px;">
-          <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; line-height: 1.25; margin-bottom: 16px;">${pair.from} to ${pair.to}: 1 ${pair.from} = ${rateStr} ${pair.to} Live Rate</h1>
-          <p style="font-size: 1.125rem; color: #475569; max-width: 720px; margin: 0 auto; line-height: 1.6;">Convert ${fromName} to ${toName} (${pair.from} to ${pair.to}) at today&apos;s live mid-market exchange rate of 1 ${pair.from} = ${rateStr} ${pair.to}. Instant currency calculator, reverse conversion table, and bank fee comparisons.</p>
+          <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; line-height: 1.25; margin-bottom: 16px;">${pair.from} to ${pair.to}: 1 ${pair.from} = ${rateStr} ${pair.to} Exchange Rate</h1>
+          <p style="font-size: 1.125rem; color: #475569; max-width: 720px; margin: 0 auto; line-height: 1.6;">Convert ${fromName} to ${toName} (${pair.from} to ${pair.to}) using the indicative reference rate of 1 ${pair.from} = ${rateStr} ${pair.to}. See example amounts, reverse conversion and data-source information.</p>
         </section>
 
         <section id="quick-answer" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 16px; padding: 20px 24px; margin-bottom: 32px;">
-          <p style="margin: 0 0 8px 0; font-size: 1.125rem; color: #0f172a;"><strong>1 ${pair.from} = ${rateStr} ${pair.to}</strong> &mdash; ${RATES_LIVE ? `mid-market rate as of <time datetime="${AS_OF_ISO}">${AS_OF_HUMAN}</time>` : 'indicative mid-market rate; use the live converter for the current figure'}.</p>
-          <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.6;">${isCryptoPair ? 'Prices vary slightly between exchanges and include spreads at withdrawal.' : 'Provider rates and fees vary. Check the final quote with your provider.'} Source: ${RATES_LIVE ? (isCryptoPair ? 'Coinbase spot feed' : 'open.er-api.com') : 'CurrenFlow benchmark data'}. Indicative rates only; not financial advice. <a href="/about" style="color: #2563eb;">How we get rates</a>.</p>
+          <p style="margin: 0 0 8px 0; font-size: 1.125rem; color: #0f172a;"><strong>1 ${pair.from} = ${rateStr} ${pair.to}</strong> &mdash; ${RATES_LIVE ? `source update as of <time datetime="${AS_OF_ISO}">${AS_OF_HUMAN}</time>` : 'fallback reference value used because the relevant data provider was unavailable during this build'}.</p>
+          <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.6;">${isCryptoPair ? 'Prices vary slightly between exchanges and include spreads at withdrawal.' : 'Provider rates and fees vary. Check the final quote with your provider.'} Source: ${isCryptoPair ? (CRYPTO_RATES_LIVE ? 'Coinbase spot feed' : 'CurrenFlow fallback reference data') : (RATES_LIVE ? 'open.er-api.com' : 'CurrenFlow fallback reference data')}. Indicative rates only; not financial advice. <a href="/about" style="color: #2563eb;">How we get rates</a>.</p>
         </section>
 
         <section style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); margin-bottom: 48px;">
