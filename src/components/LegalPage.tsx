@@ -18,7 +18,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onBackToHome }) => {
     if (type === 'privacy') {
       document.title = 'Privacy Policy - CurrenFlow';
       if (metaDesc) {
-        metaDesc.setAttribute('content', 'Learn how CurrenFlow protects your privacy and personal data. Detailed policy on cookies, Google AdSense advertising, and user data rights.');
+        metaDesc.setAttribute('content', 'Read how CurrenFlow and its service providers handle technical logs, browser storage, advertising technologies and privacy requests.');
       }
       if (canonical) {
         canonical.setAttribute('href', 'https://www.currenflow.com/privacy-policy');
@@ -106,7 +106,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onBackToHome }) => {
                   3. Analytics &amp; Google AdSense Advertising
                 </h2>
                 <p>
-                  We use Ahrefs Web Analytics to understand aggregate site traffic and Google AdSense to display advertisements. Google and its partners may use cookies or device identifiers to serve personalized or non-personalized ads depending on your region and consent choices. Learn more or manage your ad settings at{' '}
+                  CurrenFlow uses Google Search Console to monitor aggregated search performance, including search queries, impressions, clicks and indexing information. Search Console is not used as an individual visitor analytics dashboard. CurrenFlow also includes Google AdSense advertising tags. Google and its partners may use cookies or device identifiers to serve personalized or non-personalized ads depending on your region and consent choices. Learn more or manage your ad settings at{' '}
                   <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">
                     Google Advertising Privacy &amp; Terms
                   </a>{' '}
