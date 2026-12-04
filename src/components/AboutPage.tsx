@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowLeft, Coins, ShieldCheck, Database, Award, Users, CheckCircle, Mail, Globe } from 'lucide-react';
+import { ArrowLeft, Coins, ShieldCheck, Database, Award, Users, Mail, Globe } from 'lucide-react';
 import { Footer } from './Footer';
 import type { LegalTab } from './LegalModal';
 
@@ -25,7 +25,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
-        'CurrenFlow provides transparent mid-market exchange rates, central bank methodology, and consumer-first financial tools.'
+        'Learn what CurrenFlow offers and how its currency conversion information is sourced.'
       );
     }
     const canonical = document.querySelector('link[rel="canonical"]');
@@ -106,23 +106,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
             <p className="text-slate-600 leading-relaxed">Fiat reference rates are retrieved from open.er-api.com. Cryptocurrency spot prices are retrieved from Coinbase where available. The external providers determine their respective update schedules.</p>
           </div>
-          <hr className="border-slate-100" />
-
-          {/* Editorial Standards & Integrity */}
-          <div>
-            <h2 className="text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-              <Globe className="text-blue-600" size={24} /> Editorial Standards &amp; Educational Focus
-            </h2>
-            <p className="text-slate-600 leading-relaxed mb-4">
-              All guides, economic analyses, and educational resources published on CurrenFlow adhere to rigorous financial accuracy and consumer protection standards:
-            </p>
-            <ul className="space-y-2 text-sm text-slate-600 list-disc list-inside">
-              <li><strong>Independent &amp; Objective:</strong> Our educational guides prioritize consumer transparency over financial institution marketing claims.</li>
-              <li><strong>Source Attribution:</strong> Rate calculations identify the data provider used where that information is available.</li>
-              <li><strong>Corrections:</strong> Readers can report inaccuracies or request corrections by contacting support@currenflow.com.</li>
-            </ul>
-          </div>
-
           <hr className="border-slate-100" />
 
           {/* Editorial Standards & Integrity */}
