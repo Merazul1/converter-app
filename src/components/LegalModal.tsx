@@ -90,7 +90,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
               <h4 className="font-bold text-slate-800 text-sm mt-3">3. Analytics &amp; Google AdSense Advertising</h4>
               <p>
-                We use Ahrefs Web Analytics for aggregate traffic insights and Google AdSense to serve advertisements. Google and its partners may use cookies or identifiers to serve personalized or non-personalized ads depending on your region and consent choices. Manage preferences at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Google Advertising Privacy &amp; Terms</a> or <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Google Ad Settings</a>.
+                CurrenFlow uses Google Search Console to monitor aggregated search performance, including search queries, impressions, clicks and indexing information. Search Console is not used as an individual visitor analytics dashboard. CurrenFlow also includes Google AdSense advertising tags. Google and its partners may use cookies or identifiers to serve personalized or non-personalized ads depending on your region and consent choices. Manage preferences at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Google Advertising Privacy &amp; Terms</a> or <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Google Ad Settings</a>.
               </p>
 
               <h4 className="font-bold text-slate-800 text-sm mt-3">4. GDPR &amp; CCPA Rights</h4>
