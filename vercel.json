@@ -2,8 +2,6 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/ar", "destination": "/", "permanent": true },
-    { "source": "/es", "destination": "/", "permanent": true },
     { "source": "/about.html", "destination": "/about", "permanent": true },
     { "source": "/guides.html", "destination": "/guides", "permanent": true },
     { "source": "/contact.html", "destination": "/contact", "permanent": true },
@@ -11,7 +9,9 @@
     { "source": "/terms-of-service.html", "destination": "/terms-of-service", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/:pair([a-z]{3}-to-[a-z]{3})", "destination": "/" }
+    { "source": "/:pair([a-z]{3}-to-[a-z]{3})", "destination": "/" },
+    { "source": "/es/:pair([a-z]{3}-to-[a-z]{3})", "destination": "/" },
+    { "source": "/ar/:pair([a-z]{3}-to-[a-z]{3})", "destination": "/" }
   ],
   "headers": [
     {

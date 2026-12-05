@@ -158,6 +158,11 @@ export function App() {
   // Dynamic SEO Title, Description, Canonical, and Rich Snippet JSON-LD for Home & Pair views
   useEffect(() => {
     if (typeof window !== 'undefined' && pageView === 'home') {
+      const langPrefix = window.location.pathname.match(/^\/(es|ar)(\/|$)/)?.[1] || '';
+      if (langPrefix) {
+        // Keep localized prerendered title, description, canonical, and hreflang intact
+        return;
+      }
       const isDefaultHome = fromCurrency === 'USD' && toCurrency === 'EUR' && window.location.pathname === '/';
       const pairSlug = isDefaultHome ? '' : `/${fromCurrency.toLowerCase()}-to-${toCurrency.toLowerCase()}`;
       const canonicalUrl = `https://www.currenflow.com${pairSlug || '/'}`;

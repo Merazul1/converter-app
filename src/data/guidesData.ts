@@ -324,5 +324,66 @@ export const GUIDES: GuideArticle[] = [
         answer: 'A pipette (or fractional pip) is one-tenth of a pip, representing the fifth decimal place (0.00001) in most currency pairs. Major brokers and interbank feeds quote to 5 decimal places to reflect ultra-tight institutional liquidity.'
       }
     ]
+  },
+  {
+    id: 'guide-6',
+    slug: 'bank-exchange-rates-vs-mid-market',
+    title: 'Bank Exchange Rates vs. Mid-Market: How to Check Any Bank Markup',
+    seoTitle: 'Bank Exchange Rates vs Mid-Market Guide',
+    subtitle: 'Why commercial bank TT buying/selling rates differ from the mid-market rate, and how to measure your bank’s true spread.',
+    author: 'CurrenFlow Editorial Team',
+    authorRole: 'Product & Market Research',
+    date: 'December 6, 2026',
+    readTime: '6 min read',
+    category: 'Banking Fees',
+    summary: 'Learn how retail bank TT buying and selling rates compare against the mid-market benchmark on USD to INR, PKR, AED, and EUR transfers.',
+    keyTakeaways: [
+      'Retail banks quote a daily "TT Buying" or "TT Selling" card rate rather than the live mid-market rate.',
+      'Your total bank transfer cost equals the upfront wire fee plus the percentage gap between the bank quote and the mid-market rate.',
+      'For pegged currencies like AED (3.6725 per USD) and SAR (3.75 per USD), any deviation beyond ~0.25% is pure provider markup.',
+      'Comparing your bank’s deliverable amount against CurrenFlow takes 10 seconds and reveals the exact hidden spread.'
+    ],
+    content: [
+      {
+        heading: 'Why Bank Currency Converters Differ From Mid-Market Rates',
+        paragraphs: [
+          'When you search for a bank currency converter or check the daily foreign exchange rate card published by a commercial bank (such as Chase, Bank of America, HDFC, SBI, PNB, HBL, or Emirates NBD), you will rarely see the same number shown on Google or CurrenFlow.',
+          'Banks publish daily "TT Buying" (Telegraphic Transfer Buying, used when receiving money) and "TT Selling" (used when sending money abroad) card rates. To buffer intraday currency swings and generate FX revenue, banks build a spread around the mid-market rate.',
+          'Depending on the currency corridor, account tier, and transfer size, retail bank FX spreads commonly range from 1.5% to 5% on top of any flat wire fee.'
+        ],
+        callout: {
+          type: 'info',
+          title: 'The 10-Second Bank Markup Formula',
+          text: 'Markup % = ((Mid-Market Rate − Bank Quoted Rate) ÷ Mid-Market Rate) × 100. Always calculate this using the final net amount your recipient will receive after all wire fees.'
+        }
+      },
+      {
+        heading: 'Corridor Examples: USD to INR, PKR, and AED',
+        paragraphs: [
+          'Different banking corridors handle FX markups in distinct ways:',
+          '• USD to INR (India): When receiving USD into an Indian bank account (such as SBI, HDFC, ICICI, or PNB), banks apply their TT Buying rate, which is typically 1% to 3% below the interbank rate, alongside statutory GST slabs on the converted rupee amount. For outward remittances under the Liberalised Remittance Scheme (LRS), banks apply their higher TT Selling rate.',
+          '• USD to PKR (Pakistan): Inward remittances through formal banking channels or Roshan Digital Accounts (RDA) settle near the State Bank of Pakistan (SBP) interbank rate, whereas retail branch wire quotes or open-market kerb exchanges can vary meaningfully.',
+          '• USD to AED & SAR (UAE & Saudi Arabia): Because the UAE Dirham is officially pegged at 3.6725 AED per USD and the Saudi Riyal at 3.75 SAR per USD, there is virtually no exchange-rate volatility. Any quote far from the peg reflects the bank’s retail fee.'
+        ]
+      },
+      {
+        heading: 'How to Lower Your Bank Transfer Cost',
+        paragraphs: [
+          '1. Check the live mid-market rate on CurrenFlow right before requesting a wire quote.',
+          '2. Ask your bank’s treasury or relationship desk for a preferential FX rate if you are transferring $10,000 or more—many banks waive card-rate spreads for larger wires.',
+          '3. Compare the net amount delivered by your bank against licensed digital transfer providers that use local clearing rails (ACH, SEPA, IMPS/NEFT) instead of correspondent SWIFT hops.'
+        ]
+      }
+    ],
+    faq: [
+      {
+        question: 'Why does my bank’s currency converter show a worse rate than CurrenFlow?',
+        answer: 'CurrenFlow displays the indicative mid-market reference rate with zero markup. Commercial banks show their retail TT Buying or TT Selling rate, which includes a built-in currency spread.'
+      },
+      {
+        question: 'Can I negotiate the exchange rate with my bank?',
+        answer: 'Yes. For larger international wires (often $10,000+), many commercial banks allow branch managers or FX treasury desks to quote a tighter spread closer to the interbank rate.'
+      }
+    ]
   }
 ];

@@ -521,6 +521,7 @@ for (const pair of POPULAR_PAIRS) {
             <li><a href="/guides/understanding-currency-pairs-forex-spreads" style="color: #2563eb; font-weight: 600;">Currency Pairs, Spreads &amp; Pips</a> &mdash; How base/quote pricing and bid-ask liquidity work.</li>
           </ul>`
       : `<ul style="margin: 0; padding-left: 20px; color: #475569; font-size: 13px; line-height: 1.8;">
+            <li><a href="/guides/bank-exchange-rates-vs-mid-market" style="color: #2563eb; font-weight: 600;">Bank Exchange Rates vs. Mid-Market</a> &mdash; How to measure your bank&apos;s TT card spread on ${pair.from}/${pair.to}.</li>
             <li><a href="/guides/hidden-bank-exchange-rate-fees" style="color: #2563eb; font-weight: 600;">How Commercial Banks Hide 3%&ndash;5% Markup Fees</a> &mdash; Real ${pair.from}/${pair.to} spread math and how to spot it.</li>
             <li><a href="/guides/how-central-banks-impact-forex" style="color: #2563eb; font-weight: 600;">How Central Banks (${fromMeta.issuer || 'Fed'} &amp; ${toMeta.issuer || 'Central Banks'}) Impact Rates</a> &mdash; Interest rates and inflation drivers.</li>
             <li><a href="/guides/international-money-transfer-mistakes" style="color: #2563eb; font-weight: 600;">7 Costly Money Transfer Mistakes to Avoid</a> &mdash; Dynamic Currency Conversion, weekend spreads, and SWIFT fees.</li>
@@ -697,6 +698,11 @@ const GUIDES = [
     slug: 'understanding-currency-pairs-forex-spreads',
     title: 'Currency Pairs, Forex Spreads & Pips | CurrenFlow',
     summary: 'A clear guide to currency pair notation, base vs quote currencies, pips, and calculating real bid-ask forex spreads.'
+  },
+  {
+    slug: 'bank-exchange-rates-vs-mid-market',
+    title: 'Bank Exchange Rates vs Mid-Market Guide | CurrenFlow',
+    summary: 'Learn how retail bank TT buying and selling rates compare against the mid-market benchmark on USD to INR, PKR, AED, and EUR transfers.'
   }
 ];
 
@@ -783,4 +789,117 @@ for (const sp of staticPages) {
   }
 }
 console.log('✓ Successfully generated clean directory index pages for /contact, /privacy-policy, and /terms-of-service!');
+
+// 6. Pre-render Spanish (/es) and Arabic (/ar) localized hubs and top pairs
+const LOCALE_CONFIG = {
+  es: {
+    langAttr: 'lang="es"',
+    homeTitle: 'Conversor de Divisas en Vivo y Tipos de Cambio | CurrenFlow',
+    homeDesc: 'Convierte más de 160 monedas al tipo de cambio interbancario en vivo. Calculadora gratuita, tablas de conversión y tendencias de 13 semanas.',
+    homeH1: 'Conversor de Divisas en Tiempo Real',
+    homeIntro: 'Consulta el tipo de cambio interbancario indicativo sin comisiones ocultas. Datos actualizados diariamente desde open.er-api.com.',
+    names: { USD: 'Dólar Estadounidense', EUR: 'Euro', MXN: 'Peso Mexicano', BRL: 'Real Brasileño', CAD: 'Dólar Canadiense', GBP: 'Libra Esterlina' },
+    pairs: [
+      { from: 'USD', to: 'MXN', titleFn: (r) => `1 USD = ${r} MXN: Dólar a Peso Mexicano Hoy | CurrenFlow` },
+      { from: 'USD', to: 'EUR', titleFn: (r) => `1 USD = ${r} EUR: Dólar a Euro Hoy | CurrenFlow` },
+      { from: 'EUR', to: 'USD', titleFn: (r) => `1 EUR = ${r} USD: Euro a Dólar Hoy | CurrenFlow` },
+      { from: 'USD', to: 'BRL', titleFn: (r) => `1 USD = ${r} BRL: Dólar a Real Brasileño | CurrenFlow` },
+      { from: 'USD', to: 'CAD', titleFn: (r) => `1 USD = ${r} CAD: Dólar a Dólar Canadiense | CurrenFlow` }
+    ]
+  },
+  ar: {
+    langAttr: 'lang="ar" dir="rtl"',
+    homeTitle: 'محول العملات المباشر وأسعار الصرف | CurrenFlow',
+    homeDesc: 'حوّل أكثر من 160 عملة عالمية بأسعار الصرف المرجعية المباشرة. حاسبة مجانية، جداول تحويل، ومقارنة رسوم البنوك.',
+    homeH1: 'محول العملات المباشر وأسعار الصرف',
+    homeIntro: 'احصل على أسعار الصرف المرجعية دون هوامش بنكية مخفية. يتم تحديث البيانات يومياً عبر open.er-api.com.',
+    names: { USD: 'الدولار الأمريكي', AED: 'الدرهم الإماراتي', SAR: 'الريال السعودي', PKR: 'الروبية الباكستانية', EUR: 'اليورو', GBP: 'الجنيه الإسترليني' },
+    pairs: [
+      { from: 'USD', to: 'AED', titleFn: (r) => `1 USD = ${r} AED: الدولار إلى الدرهم الإماراتي | CurrenFlow` },
+      { from: 'USD', to: 'SAR', titleFn: (r) => `1 USD = ${r} SAR: الدولار إلى الريال السعودي | CurrenFlow` },
+      { from: 'USD', to: 'PKR', titleFn: (r) => `1 USD = ${r} PKR: الدولار للروبية الباكستانية | CurrenFlow` },
+      { from: 'USD', to: 'EUR', titleFn: (r) => `1 USD = ${r} EUR: سعر الدولار مقابل اليورو | CurrenFlow` },
+      { from: 'USD', to: 'GBP', titleFn: (r) => `1 USD = ${r} GBP: الدولار إلى الجنيه الإسترليني | CurrenFlow` }
+    ]
+  }
+};
+
+for (const [loc, cfg] of Object.entries(LOCALE_CONFIG)) {
+  const isAr = loc === 'ar';
+  const hubUrl = `https://www.currenflow.com/${loc}`;
+  const hubHreflangs = `    <link rel="alternate" hreflang="en" href="https://www.currenflow.com/" />\n    <link rel="alternate" hreflang="${loc}" href="${hubUrl}" />\n    <link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/" />`;
+  const hubLinks = cfg.pairs.map((p) => {
+    const slug = `${p.from.toLowerCase()}-to-${p.to.toLowerCase()}`;
+    const r = getRateStr(p, (BENCHMARK_RATES[p.to] || 1) / (BENCHMARK_RATES[p.from] || 1));
+    return `<div style="padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;"><a href="/${loc}/${slug}" style="color:#2563eb;font-weight:700;text-decoration:none;">${p.from} &rarr; ${p.to} (1 ${p.from} = ${r} ${p.to})</a><div style="font-size:12px;color:#64748b;margin-top:4px;">${cfg.names[p.from] || p.from} &rarr; ${cfg.names[p.to] || p.to}</div></div>`;
+  }).join('');
+
+  let hubHtml = renderPage(hubUrl, cfg.homeTitle, cfg.homeDesc, hubHreflangs, (html) => {
+    return html.replace(/<main[\s\S]*?<\/main>/i, `
+      <main style="max-width:1000px;margin:40px auto;padding:0 16px;font-family:system-ui,-apple-system,sans-serif;">
+        <section style="text-align:center;margin-bottom:36px;">
+          <h1 style="font-size:2.1rem;font-weight:800;color:#0f172a;margin-bottom:14px;">${cfg.homeH1}</h1>
+          <p style="font-size:1.05rem;color:#475569;max-width:720px;margin:0 auto;line-height:1.6;">${cfg.homeIntro}</p>
+        </section>
+        <section style="background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:28px;margin-bottom:32px;">
+          <h2 style="font-size:1.35rem;font-weight:700;color:#0f172a;margin-top:0;margin-bottom:16px;">${isAr ? 'أزواج العملات الشائعة' : 'Pares de Divisas Populares'}</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">${hubLinks}</div>
+        </section>
+      </main>`.trim());
+  }).replace(/<html lang="en"/i, `<html ${cfg.langAttr}`);
+
+  const locDir = path.join(distDir, loc);
+  fs.mkdirSync(locDir, { recursive: true });
+  fs.writeFileSync(path.join(locDir, 'index.html'), hubHtml, 'utf8');
+
+  for (const p of cfg.pairs) {
+    const slug = `${p.from.toLowerCase()}-to-${p.to.toLowerCase()}`;
+    const enUrl = `https://www.currenflow.com/${slug}`;
+    const locUrl = `https://www.currenflow.com/${loc}/${slug}`;
+    const estRate = (BENCHMARK_RATES[p.to] || 1) / (BENCHMARK_RATES[p.from] || 1);
+    const rateStr = getRateStr(p, estRate);
+    const invStr = getRateStr({ from: p.to, to: p.from }, 1 / estRate);
+    const fromN = cfg.names[p.from] || CURRENCY_NAMES[p.from] || p.from;
+    const toN = cfg.names[p.to] || CURRENCY_NAMES[p.to] || p.to;
+    const title = p.titleFn(rateStr);
+    const desc = isAr
+      ? `سعر صرف ${p.from} إلى ${p.to} المباشر: 1 ${p.from} = ${rateStr} ${p.to}. حاسبة عملات مجانية، جداول تحويل، ومقارنة رسوم البنوك.`
+      : `Tipo de cambio ${p.from} a ${p.to} hoy: 1 ${p.from} = ${rateStr} ${p.to}. Calculadora gratuita, tablas de conversión y comparación de bancos.`;
+
+    const rows = [1, 5, 10, 50, 100, 500, 1000, 5000].map((amt) =>
+      `<tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:10px 12px;font-weight:600;">${amt.toLocaleString('en-US')} ${p.from}</td><td style="padding:10px 12px;color:#2563eb;font-weight:700;">${(amt * estRate).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${p.to}</td></tr>`
+    ).join('');
+
+    const locExtraHead = `    <link rel="alternate" hreflang="en" href="${enUrl}" />\n    <link rel="alternate" hreflang="${loc}" href="${locUrl}" />\n    <link rel="alternate" hreflang="x-default" href="${enUrl}" />` + (HISTORY_JSON ? `\n    <script id="rate-history" type="application/json">${HISTORY_JSON}</script>` : '');
+
+    let locPairHtml = renderPage(locUrl, title, desc, locExtraHead, (html) => {
+      return html.replace(/<main[\s\S]*?<\/main>/i, `
+        <main style="max-width:1000px;margin:40px auto;padding:0 16px;font-family:system-ui,-apple-system,sans-serif;">
+          <nav aria-label="Breadcrumb" style="font-size:13px;color:#64748b;margin-bottom:20px;">
+            <a href="/${loc}" style="color:#2563eb;text-decoration:none;">${isAr ? 'الرئيسية' : 'Inicio'}</a> &rsaquo;
+            <span style="color:#0f172a;font-weight:600;">${p.from} / ${p.to}</span>
+          </nav>
+          <section style="text-align:center;margin-bottom:36px;">
+            <h1 style="font-size:2.1rem;font-weight:800;color:#0f172a;margin-bottom:14px;">${p.from} ${isAr ? 'إلى' : 'a'} ${p.to}: 1 ${p.from} = ${rateStr} ${p.to}</h1>
+            <p style="font-size:1.05rem;color:#475569;max-width:720px;margin:0 auto;line-height:1.6;">${fromN} &rarr; ${toN} (${p.from}/${p.to}). ${isAr ? `1 ${p.to} = ${invStr} ${p.from}` : `1 ${p.to} = ${invStr} ${p.from}`}.</p>
+          </section>
+          <section id="quick-answer" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:16px;padding:20px 24px;margin-bottom:32px;">
+            <p style="margin:0 0 8px 0;font-size:1.125rem;color:#0f172a;"><strong>1 ${p.from} = ${rateStr} ${p.to}</strong> &mdash; <time datetime="${AS_OF_ISO}">${AS_OF_HUMAN}</time></p>
+            <p style="margin:0;font-size:13px;color:#475569;">${isAr ? 'أسعار مرجعية عبر open.er-api.com لأغراض معلوماتية فقط وليست نصيحة مالية.' : 'Tipo de cambio indicativo vía open.er-api.com; solo informativo, no constituye asesoría financiera.'}</p>
+          </section>
+          <section style="background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:28px;margin-bottom:32px;">
+            <h2 style="font-size:1.35rem;font-weight:700;color:#0f172a;margin-top:0;margin-bottom:14px;">${isAr ? `جدول تحويل ${p.from} إلى ${p.to}` : `Tabla de Conversión ${p.from} a ${p.to}`}</h2>
+            <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:${isAr ? 'right' : 'left'};"><thead><tr style="border-bottom:2px solid #e2e8f0;background:#f8fafc;"><th style="padding:10px 12px;">${p.from}</th><th style="padding:10px 12px;">${p.to}</th></tr></thead><tbody>${rows}</tbody></table></div>
+          </section>
+          ${renderTrendHtml(p, HISTORY)}
+        </main>`.trim());
+    }).replace(/<html lang="en"/i, `<html ${cfg.langAttr}`);
+
+    const locPairDir = path.join(distDir, loc, slug);
+    fs.mkdirSync(locPairDir, { recursive: true });
+    fs.writeFileSync(path.join(locPairDir, 'index.html'), locPairHtml, 'utf8');
+  }
+  console.log(`✓ Pre-rendered /${loc} hub + ${cfg.pairs.length} localized pair pages!`);
+}
+
 console.log('All static pages generated with perfect self-canonical tags, Rich Snippet schemas, and optimal SEO lengths.');
