@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { loadRateHistory, renderTrendHtml } from './rate-history.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -88,6 +89,22 @@ const CURRENCY_META = {
 };
 
 const PAIR_CONTEXT = {
+  'usd-eur': 'the most traded currency pair in the world, shaped by ECB and Federal Reserve rate differentials and by transatlantic trade and investment flows',
+  'eur-usd': 'the most traded currency pair in the world (quoted as EUR/USD), where every Fed or ECB policy surprise is repriced within seconds',
+  'usd-gbp': 'the pair traders call "Cable", named after the 19th-century transatlantic telegraph cable that first carried the quote between London and New York',
+  'gbp-usd': 'known as "Cable", sensitive to Bank of England rate decisions, UK inflation prints and US dollar strength',
+  'cad-usd': 'the inverse of the "Loonie" pair; because most Canadian goods exports go to the United States, it tracks oil prices and Bank of Canada policy closely',
+  'aud-usd': 'the "Aussie", a commodity-linked pair that tends to strengthen with iron ore and coal demand and weaken when global risk appetite falls',
+  'jpy-usd': 'the yen priced in dollars; the yen has historically behaved as a safe-haven currency and is shaped by the very wide gap between Bank of Japan and Fed policy',
+  'aed-usd': 'effectively fixed: the dirham is pegged at 3.6725 AED per USD, so the mid-market rate barely moves and any wider retail quote is pure markup',
+  'sar-usd': 'effectively fixed: the riyal is pegged at 3.75 SAR per USD by SAMA, so differences between providers come almost entirely from fees and spreads',
+  'cny-usd': 'a managed pair: the yuan is allowed to move within a band around a daily PBOC reference rate, and the offshore CNH rate can differ slightly from onshore CNY',
+  'usd-sgd': 'a pair where the Monetary Authority of Singapore manages the dollar against a basket of trading partners\' currencies rather than targeting a fixed USD rate',
+  'usd-chf': 'a pair where the Swiss franc often strengthens in market stress because investors treat it as a safe haven, with Swiss National Bank policy as the other driver',
+  'eur-chf': 'a pair watched for Swiss National Bank intervention; the SNB removed its 1.20 EUR/CHF floor in January 2015, a move that shook currency markets',
+  'usd-brl': 'a pair influenced by Brazil\'s high benchmark interest rate, commodity exports and fiscal news, which can make the real notably more volatile than major currencies',
+  'usd-krw': 'a pair sensitive to the global semiconductor cycle, Korean export data and foreign portfolio flows into Korean equities',
+  'usd-try': 'a high-volatility pair: the lira has depreciated sharply over several years amid high inflation, so rates can move meaningfully between the time you check and the time you transfer',
   'usd-inr': 'the highest-volume remittance corridor in the world, heavily driven by NRIs, technology professionals, and students. Inflows are governed by Reserve Bank of India (RBI) guidelines, where commercial banks typically add a 2% to 3.5% hidden markup on inward wires unless negotiated or sent via digital specialist rails',
   'usd-bdt': 'a vital remittance corridor for the Bangladeshi diaspora. Inward remittances routed through formal banking channels qualify for the Bangladesh Government 2.5% cash incentive (Pranodona), making real-time rate transparency critical to maximize payouts in Taka',
   'usd-pkr': 'one of the most active expatriate transfer corridors, linked to overseas workers across North America and the GCC. Remittance efficiency depends on comparing State Bank of Pakistan (SBP) interbank rates against open-market kerb rates and utilizing Roshan Digital Accounts (RDA)',
@@ -170,6 +187,10 @@ try {
   console.warn(`! Live crypto prices unavailable, using static benchmarks: ${err.message}`);
 }
 
+const HISTORY = await loadRateHistory(Object.keys(BENCHMARK_RATES));
+const HISTORY_JSON = HISTORY ? JSON.stringify(HISTORY) : '';
+if (HISTORY) fs.writeFileSync(path.join(distDir, 'rate-history.json'), HISTORY_JSON, 'utf8');
+
 const AS_OF_ISO = RATES_AS_OF.toISOString();
 const AS_OF_HUMAN = RATES_AS_OF.toLocaleString('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC'
@@ -219,13 +240,13 @@ function getRateStr(pair, estRate) {
 
 function getPairTitle(pair, rateStr) {
   if (pair.from === 'USD' && pair.to === 'PKR') {
-    return `1 USD = ${rateStr} PKR: Live Dollar to Rupee Rate | CurrenFlow`;
+    return `1 USD = ${rateStr} PKR: Dollar to Pakistani Rupee | CurrenFlow`;
   }
   if (pair.from === 'USD' && pair.to === 'EUR') {
     return `1 USD = ${rateStr} EUR: Live Dollar to Euro Rate | CurrenFlow`;
   }
   if (pair.from === 'USD' && pair.to === 'INR') {
-    return `1 USD = ${rateStr} INR: Live Dollar to Rupee Rate | CurrenFlow`;
+    return `1 USD = ${rateStr} INR: Dollar to Indian Rupee | CurrenFlow`;
   }
   if (pair.from === 'USD' && pair.to === 'BDT') {
     return `1 USD = ${rateStr} BDT: Live Dollar to Taka Rate | CurrenFlow`;
@@ -394,13 +415,13 @@ for (const pair of POPULAR_PAIRS) {
     publisher: { '@id': 'https://www.currenflow.com/#organization' }
   };
 
-  const extraHead = `    <script type="application/ld+json">\n${JSON.stringify([breadcrumbsSchema, faqSchema, webAppSchema, webPageSchema], null, 2)}\n    </script>`;
+  const extraHead = `    <script type="application/ld+json">\n${JSON.stringify([breadcrumbsSchema, faqSchema, webAppSchema, webPageSchema], null, 2)}\n    </script>` + (HISTORY_JSON ? `\n    <script id="rate-history" type="application/json">${HISTORY_JSON}</script>` : '');
 
   // Custom body replacer for static crawler fallback: strips homepage boilerplate and outputs pure pair content
   const pairBodyReplacer = (rawHtml) => {
     let replaced = rawHtml;
 
-    const contextLine = PAIR_CONTEXT[slug];
+    const contextLine = PAIR_CONTEXT[`${pair.from.toLowerCase()}-${pair.to.toLowerCase()}`]; // keys are 'usd-pkr', slug is 'usd-to-pkr'
     const intro = contextLine
       ? `${pair.from}/${pair.to} is ${contextLine}. ${fromName} is issued by ${fromMeta.issuer || 'its national authority'}; ${toName} is issued by ${toMeta.issuer || 'its national authority'}.`
       : `${fromName} is issued by ${fromMeta.issuer || 'its national authority'} (${fromMeta.region || pair.from}), while ${toName} is issued by ${toMeta.issuer || 'its national authority'} (${toMeta.region || pair.to}).`;
@@ -536,6 +557,7 @@ for (const pair of POPULAR_PAIRS) {
             </ul>
           </div>
           ${amountsTableHtml}
+          ${renderTrendHtml(pair, HISTORY)}
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
             <h3 style="font-size: 1.125rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 10px;">Relevant Guides for ${pair.from} to ${pair.to}</h3>
             ${contextualGuidesHtml}

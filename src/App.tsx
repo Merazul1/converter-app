@@ -4,6 +4,7 @@ import { ConverterCard } from './components/ConverterCard';
 import { AffiliateBanner } from './components/AffiliateBanner';
 import { ConversionTable } from './components/ConversionTable';
 import { PairInsightSection } from './components/PairInsightSection';
+import { RateTrendSection } from './components/RateTrendSection';
 import { CurrencyMatrix } from './components/CurrencyMatrix';
 import { SeoContent } from './components/SeoContent';
 import { FaqSection } from './components/FaqSection';
@@ -171,11 +172,11 @@ export function App() {
       if (isDefaultHome) {
         document.title = 'CurrenFlow: Live Currency Converter & Exchange Rates';
       } else if (fromCurrency === 'USD' && toCurrency === 'PKR') {
-        document.title = `1 USD = ${rateStr || '278.50'} PKR: Live Dollar to Rupee Rate | CurrenFlow`;
+        document.title = `1 USD = ${rateStr || '278.50'} PKR: Dollar to Pakistani Rupee | CurrenFlow`;
       } else if (fromCurrency === 'USD' && toCurrency === 'EUR') {
         document.title = `1 USD = ${rateStr || '0.92'} EUR: Live Dollar to Euro Rate | CurrenFlow`;
       } else if (fromCurrency === 'USD' && toCurrency === 'INR') {
-        document.title = `1 USD = ${rateStr || '84.40'} INR: Live Dollar to Rupee Rate | CurrenFlow`;
+        document.title = `1 USD = ${rateStr || '84.40'} INR: Dollar to Indian Rupee | CurrenFlow`;
       } else if (fromCurrency === 'USD' && toCurrency === 'BDT') {
         document.title = `1 USD = ${rateStr || '119.80'} BDT: Live Dollar to Taka Rate | CurrenFlow`;
       } else if (fromCurrency === 'USD' && toCurrency === 'JPY') {
@@ -468,6 +469,9 @@ export function App() {
             rate={rate}
             inverseRate={inverseRate}
           />
+
+          {/* Unique per-pair 13-week trend (build-time history) */}
+          <RateTrendSection fromCurrency={fromCurrency} toCurrency={toCurrency} />
 
           {/* Currency Pair Editorial Insight & Fee Analysis */}
           <PairInsightSection
