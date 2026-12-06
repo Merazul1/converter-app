@@ -555,6 +555,13 @@ for (const pair of POPULAR_PAIRS) {
         return `<a href="/${oSlug}" style="padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; color: #2563eb; font-weight: 600; text-decoration: none; font-size: 13px;">${op.from} to ${op.to}</a>`;
       }).join('');
 
+    // Links to translated versions (2nd internal inlink for /es and /ar pages)
+    const langBtn = 'padding: 8px 12px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; color: #1d4ed8; font-weight: 600; text-decoration: none; font-size: 13px;';
+    const langLinks = [];
+    if (LOCALE_PAIR_SLUGS.es.includes(slug)) langLinks.push(`<a href="/es/${slug}" hreflang="es" lang="es" style="${langBtn}">Español (${pair.from}/${pair.to})</a>`);
+    if (LOCALE_PAIR_SLUGS.ar.includes(slug)) langLinks.push(`<a href="/ar/${slug}" hreflang="ar" lang="ar" style="${langBtn}">العربية (${pair.from}/${pair.to})</a>`);
+    const langLinksHtml = langLinks.length ? `<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px;"><h3 style="font-size: 1.125rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 10px;">Also available in</h3><div style="display: flex; flex-wrap: wrap; gap: 8px;">${langLinks.join('')}</div></div>` : '';
+
     const pairMainHtml = `
       <main style="max-width: 1000px; margin: 40px auto; padding: 0 16px; font-family: system-ui, -apple-system, sans-serif;">
         <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
@@ -600,6 +607,7 @@ for (const pair of POPULAR_PAIRS) {
                 : `Whether you are scheduling international money transfers (one-off or bulk business payments), checking IBAN/SWIFT wire costs, or reconciling invoices in an ERP or accounting system, compare your provider&apos;s margins, fees, and estimated delivery times against the ${pair.from}/${pair.to} mid-market benchmark above.`}
             </p>
           </div>
+          ${langLinksHtml}
           ${relatedPairLinks ? `<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
             <h3 style="font-size: 1.125rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 10px;">Popular ${pair.from} &amp; Related Currency Pairings</h3>
             <div style="display: flex; flex-wrap: wrap; gap: 8px;">${relatedPairLinks}</div>

@@ -5,6 +5,7 @@ import { GUIDES } from '../data/guidesData';
 import type { LegalTab } from './LegalModal';
 
 interface FooterProps {
+  languageLinks?: { label: string; hreflang: string; href: string }[];
   onSelectPair: (from: string, to: string) => void;
   onOpenLegal: (tab: LegalTab) => void;
   onOpenAbout?: () => void;
@@ -13,6 +14,7 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({
+  languageLinks = [],
   onSelectPair,
   onOpenLegal,
   onOpenAbout,
@@ -170,6 +172,18 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
           </div>
         </div>
+
+        {/* Translations of the current page (internal links to /es, /ar) */}
+        {languageLinks.length > 0 && (
+          <div className="flex flex-wrap items-center gap-3 pt-6 text-xs text-slate-400">
+            <span className="font-bold uppercase tracking-wider text-slate-200">Also available in:</span>
+            {languageLinks.map((l) => (
+              <a key={l.hreflang} href={l.href} hrefLang={l.hreflang} lang={l.hreflang} className="hover:text-white transition-colors hover:underline">
+                {l.label}
+              </a>
+            ))}
+          </div>
+        )}
 
         {/* Bottom Disclaimer Banner */}
         <div className="pt-6 pb-2 text-[11px] text-slate-500 border-t border-slate-800/80 leading-relaxed">

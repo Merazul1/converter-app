@@ -24,6 +24,37 @@ import { TrendingUp, ShieldCheck, Sparkles, ArrowUp, BookOpen, Zap, CheckCircle2
 
 type PageViewType = 'home' | 'privacy' | 'terms' | 'contact' | 'about' | 'guides' | 'guide-detail';
 
+// Keep in sync with LOCALE_PAIR_SLUGS in scripts/prerender-pairs.js
+const LOCALE_PAIR_SLUGS: Record<'es' | 'ar', string[]> = {
+  es: ['usd-to-mxn', 'usd-to-eur', 'eur-to-usd', 'usd-to-brl', 'usd-to-cad'],
+  ar: ['usd-to-aed', 'usd-to-sar', 'usd-to-pkr', 'usd-to-eur', 'usd-to-gbp'],
+};
+const SITE_ORIGIN = 'https://www.currenflow.com';
+
+// Language alternates for an English page. slug '' = homepage. Returns [] when no translation exists.
+function getHreflangAlternates(slug: string): { hreflang: string; href: string }[] {
+  const en = slug ? `${SITE_ORIGIN}/${slug}` : `${SITE_ORIGIN}/`;
+  const hasEs = slug === '' || LOCALE_PAIR_SLUGS.es.includes(slug);
+  const hasAr = slug === '' || LOCALE_PAIR_SLUGS.ar.includes(slug);
+  if (!hasEs && !hasAr) return [];
+  const list = [{ hreflang: 'en', href: en }];
+  if (hasEs) list.push({ hreflang: 'es', href: `${SITE_ORIGIN}/es${slug ? `/${slug}` : ''}` });
+  if (hasAr) list.push({ hreflang: 'ar', href: `${SITE_ORIGIN}/ar${slug ? `/${slug}` : ''}` });
+  list.push({ hreflang: 'x-default', href: en });
+  return list;
+}
+
+function syncHreflangTags(slug: string) {
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((t) => t.remove());
+  getHreflangAlternates(slug).forEach(({ hreflang, href }) => {
+    const link = document.createElement('link');
+    link.rel = 'alternate';
+    link.hreflang = hreflang;
+    link.href = href;
+    document.head.appendChild(link);
+  });
+}
+
 export function App() {
   const [ratesData, setRatesData] = useState<RatesData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -217,9 +248,8 @@ export function App() {
         canonical.setAttribute('href', canonicalUrl);
       }
 
-      // Clean up any obsolete hreflang alternate tags
-      const alternateTags = document.querySelectorAll('link[rel="alternate"][hreflang]');
-      alternateTags.forEach((tag) => tag.remove());
+      // Rebuild hreflang for the current English page (was: delete all -> crawlers saw no return tags)
+      syncHreflangTags(pairSlug.replace(/^\//, ''));
 
       // Dynamic Rich Snippet JSON-LD Schemas (BreadcrumbList & FAQPage)
       const fromObj = CURRENCIES.find((c) => c.code === fromCurrency);
@@ -296,6 +326,7 @@ export function App() {
       return () => {
         const el = document.getElementById('currenflow-pair-schemas');
         if (el) el.remove();
+        document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((t) => t.remove());
       };
     }
   }, [fromCurrency, toCurrency, pageView, ratesData]);
@@ -625,6 +656,13 @@ export function App() {
 
       {/* Global Footer */}
       <Footer
+        languageLinks={(() => {
+          const isDefaultHome = fromCurrency === 'USD' && toCurrency === 'EUR' && typeof window !== 'undefined' && window.location.pathname === '/';
+          const slug = isDefaultHome ? '' : `${fromCurrency.toLowerCase()}-to-${toCurrency.toLowerCase()}`;
+          return getHreflangAlternates(slug)
+            .filter((a) => a.hreflang === 'es' || a.hreflang === 'ar')
+            .map((a) => ({ label: a.hreflang === 'es' ? 'Español' : 'العربية', hreflang: a.hreflang, href: a.href.replace(SITE_ORIGIN, '') }));
+        })()}
         onSelectPair={(from, to) => updatePair(from, to)}
         onOpenLegal={handleOpenLegal}
         onOpenAbout={() => navigateTo('/about', 'about')}

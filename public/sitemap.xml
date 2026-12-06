@@ -1,23 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <!-- Homepage -->
   <url>
     <loc>https://www.currenflow.com/</loc>
     <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.currenflow.com/es"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/"/>
   </url>
 
   <!-- Currency Pair Calculators & Live Exchange Rates -->
   <url>
     <loc>https://www.currenflow.com/usd-to-eur</loc>
     <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-eur"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.currenflow.com/es/usd-to-eur"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar/usd-to-eur"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-eur"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/eur-to-usd</loc>
     <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/eur-to-usd"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.currenflow.com/es/eur-to-usd"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/eur-to-usd"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/usd-to-gbp</loc>
     <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-gbp"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar/usd-to-gbp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-gbp"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/gbp-to-usd</loc>
@@ -34,6 +48,9 @@
   <url>
     <loc>https://www.currenflow.com/usd-to-cad</loc>
     <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-cad"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.currenflow.com/es/usd-to-cad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-cad"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/cad-to-usd</loc>
@@ -58,6 +75,9 @@
   <url>
     <loc>https://www.currenflow.com/usd-to-aed</loc>
     <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-aed"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar/usd-to-aed"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-aed"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/aed-to-usd</loc>
@@ -66,6 +86,9 @@
   <url>
     <loc>https://www.currenflow.com/usd-to-sar</loc>
     <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-sar"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar/usd-to-sar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-sar"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/sar-to-usd</loc>
@@ -82,6 +105,9 @@
   <url>
     <loc>https://www.currenflow.com/usd-to-pkr</loc>
     <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-pkr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar/usd-to-pkr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-pkr"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/usd-to-sgd</loc>
@@ -106,10 +132,16 @@
   <url>
     <loc>https://www.currenflow.com/usd-to-brl</loc>
     <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-brl"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.currenflow.com/es/usd-to-brl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-brl"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/usd-to-mxn</loc>
     <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-mxn"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.currenflow.com/es/usd-to-mxn"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-mxn"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/usd-to-krw</loc>
@@ -166,50 +198,90 @@
   <url>
     <loc>https://www.currenflow.com/es</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.currenflow.com/es"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/es/usd-to-mxn</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-mxn"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.currenflow.com/es/usd-to-mxn"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-mxn"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/es/usd-to-eur</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-eur"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.currenflow.com/es/usd-to-eur"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar/usd-to-eur"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-eur"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/es/eur-to-usd</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/eur-to-usd"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.currenflow.com/es/eur-to-usd"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/eur-to-usd"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/es/usd-to-brl</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-brl"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.currenflow.com/es/usd-to-brl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-brl"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/es/usd-to-cad</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-cad"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.currenflow.com/es/usd-to-cad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-cad"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/ar</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.currenflow.com/es"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/ar/usd-to-aed</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-aed"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar/usd-to-aed"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-aed"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/ar/usd-to-sar</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-sar"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar/usd-to-sar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-sar"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/ar/usd-to-pkr</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-pkr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar/usd-to-pkr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-pkr"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/ar/usd-to-eur</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-eur"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.currenflow.com/es/usd-to-eur"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar/usd-to-eur"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-eur"/>
   </url>
   <url>
     <loc>https://www.currenflow.com/ar/usd-to-gbp</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.currenflow.com/usd-to-gbp"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar/usd-to-gbp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/usd-to-gbp"/>
   </url>
 
   <!-- Legal & Static Pages -->
