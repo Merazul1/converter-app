@@ -17,6 +17,7 @@ const baseHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 
 function renderPage(pageUrl, title, description, extraHead = '', bodyReplacer = null) {
   let html = baseHtml;
+  html = html.replace(/\s*<link rel="alternate" hreflang=".*?" href=".*?" \/>/gi, '');
   html = html.replace(/<title>.*?<\/title>/i, `<title>${title}</title>`);
   html = html.replace(/<meta name="title" content=".*?" \/>/i, `<meta name="title" content="${title}" />`);
   html = html.replace(/<meta name="description" content=".*?" \/>/i, `<meta name="description" content="${description}" />`);
@@ -290,6 +291,23 @@ function getPairDesc(pair, rateStr) {
   return desc;
 }
 
+const LOCALE_PAIR_SLUGS = {
+  es: ['usd-to-mxn', 'usd-to-eur', 'eur-to-usd', 'usd-to-brl', 'usd-to-cad'],
+  ar: ['usd-to-aed', 'usd-to-sar', 'usd-to-pkr', 'usd-to-eur', 'usd-to-gbp']
+};
+
+function buildPairHreflangs(slug) {
+  const hasEs = LOCALE_PAIR_SLUGS.es.includes(slug);
+  const hasAr = LOCALE_PAIR_SLUGS.ar.includes(slug);
+  if (!hasEs && !hasAr) return '';
+  const enUrl = `https://www.currenflow.com/${slug}`;
+  const tags = [`    <link rel="alternate" hreflang="en" href="${enUrl}" />`];
+  if (hasEs) tags.push(`    <link rel="alternate" hreflang="es" href="https://www.currenflow.com/es/${slug}" />`);
+  if (hasAr) tags.push(`    <link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar/${slug}" />`);
+  tags.push(`    <link rel="alternate" hreflang="x-default" href="${enUrl}" />`);
+  return tags.join('\n');
+}
+
 console.log(`Pre-rendering ${POPULAR_PAIRS.length} popular currency pair pages with corridor-specific rates and clean HTML...`);
 
 for (const pair of POPULAR_PAIRS) {
@@ -415,7 +433,8 @@ for (const pair of POPULAR_PAIRS) {
     publisher: { '@id': 'https://www.currenflow.com/#organization' }
   };
 
-  const extraHead = `    <script type="application/ld+json">\n${JSON.stringify([breadcrumbsSchema, faqSchema, webAppSchema, webPageSchema], null, 2)}\n    </script>` + (HISTORY_JSON ? `\n    <script id="rate-history" type="application/json">${HISTORY_JSON}</script>` : '');
+  const pairHreflangs = buildPairHreflangs(slug);
+  const extraHead = (pairHreflangs ? `${pairHreflangs}\n` : '') + `    <script type="application/ld+json">\n${JSON.stringify([breadcrumbsSchema, faqSchema, webAppSchema, webPageSchema], null, 2)}\n    </script>` + (HISTORY_JSON ? `\n    <script id="rate-history" type="application/json">${HISTORY_JSON}</script>` : '');
 
   // Custom body replacer for static crawler fallback: strips homepage boilerplate and outputs pure pair content
   const pairBodyReplacer = (rawHtml) => {
@@ -827,7 +846,7 @@ const LOCALE_CONFIG = {
 for (const [loc, cfg] of Object.entries(LOCALE_CONFIG)) {
   const isAr = loc === 'ar';
   const hubUrl = `https://www.currenflow.com/${loc}`;
-  const hubHreflangs = `    <link rel="alternate" hreflang="en" href="https://www.currenflow.com/" />\n    <link rel="alternate" hreflang="${loc}" href="${hubUrl}" />\n    <link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/" />`;
+  const hubHreflangs = `    <link rel="alternate" hreflang="en" href="https://www.currenflow.com/" />\n    <link rel="alternate" hreflang="es" href="https://www.currenflow.com/es" />\n    <link rel="alternate" hreflang="ar" href="https://www.currenflow.com/ar" />\n    <link rel="alternate" hreflang="x-default" href="https://www.currenflow.com/" />`;
   const hubLinks = cfg.pairs.map((p) => {
     const slug = `${p.from.toLowerCase()}-to-${p.to.toLowerCase()}`;
     const r = getRateStr(p, (BENCHMARK_RATES[p.to] || 1) / (BENCHMARK_RATES[p.from] || 1));
@@ -870,7 +889,14 @@ for (const [loc, cfg] of Object.entries(LOCALE_CONFIG)) {
       `<tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:10px 12px;font-weight:600;">${amt.toLocaleString('en-US')} ${p.from}</td><td style="padding:10px 12px;color:#2563eb;font-weight:700;">${(amt * estRate).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${p.to}</td></tr>`
     ).join('');
 
-    const locExtraHead = `    <link rel="alternate" hreflang="en" href="${enUrl}" />\n    <link rel="alternate" hreflang="${loc}" href="${locUrl}" />\n    <link rel="alternate" hreflang="x-default" href="${enUrl}" />` + (HISTORY_JSON ? `\n    <script id="rate-history" type="application/json">${HISTORY_JSON}</script>` : '');
+    const locExtraHead = `${buildPairHreflangs(slug)}` + (HISTORY_JSON ? `\n    <script id="rate-history" type="application/json">${HISTORY_JSON}</script>` : '');
+
+    const otherLocLinks = cfg.pairs
+      .filter((op) => `${op.from.toLowerCase()}-to-${op.to.toLowerCase()}` !== slug)
+      .map((op) => {
+        const oSlug = `${op.from.toLowerCase()}-to-${op.to.toLowerCase()}`;
+        return `<a href="/${loc}/${oSlug}" style="padding:8px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;color:#2563eb;font-weight:600;text-decoration:none;font-size:13px;">${op.from} &rarr; ${op.to}</a>`;
+      }).join('');
 
     let locPairHtml = renderPage(locUrl, title, desc, locExtraHead, (html) => {
       return html.replace(/<main[\s\S]*?<\/main>/i, `
@@ -892,6 +918,10 @@ for (const [loc, cfg] of Object.entries(LOCALE_CONFIG)) {
             <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:${isAr ? 'right' : 'left'};"><thead><tr style="border-bottom:2px solid #e2e8f0;background:#f8fafc;"><th style="padding:10px 12px;">${p.from}</th><th style="padding:10px 12px;">${p.to}</th></tr></thead><tbody>${rows}</tbody></table></div>
           </section>
           ${renderTrendHtml(p, HISTORY)}
+          <section style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;margin-bottom:24px;">
+            <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-top:0;margin-bottom:12px;">${isAr ? 'أزواج العملات الأخرى' : 'Otros Pares Populares'}</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">${otherLocLinks}<a href="/${slug}" style="padding:8px 12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;color:#1d4ed8;font-weight:600;text-decoration:none;font-size:13px;">English (${p.from}/${p.to})</a></div>
+          </section>
         </main>`.trim());
     }).replace(/<html lang="en"/i, `<html ${cfg.langAttr}`);
 
