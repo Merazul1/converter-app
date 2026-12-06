@@ -64,29 +64,29 @@ const CURRENCY_NAMES = {
 };
 
 const CURRENCY_META = {
-  USD: { issuer: 'the Federal Reserve', region: 'United States', crypto: false },
-  EUR: { issuer: 'the European Central Bank', region: 'the Eurozone', crypto: false },
-  GBP: { issuer: 'the Bank of England', region: 'the United Kingdom', crypto: false },
-  JPY: { issuer: 'the Bank of Japan', region: 'Japan', crypto: false },
-  CAD: { issuer: 'the Bank of Canada', region: 'Canada', crypto: false },
-  AUD: { issuer: 'the Reserve Bank of Australia', region: 'Australia', crypto: false },
-  CHF: { issuer: 'the Swiss National Bank', region: 'Switzerland', crypto: false },
-  CNY: { issuer: "the People's Bank of China", region: 'mainland China', crypto: false },
-  INR: { issuer: 'the Reserve Bank of India', region: 'India', crypto: false },
-  BDT: { issuer: 'Bangladesh Bank', region: 'Bangladesh', crypto: false },
-  AED: { issuer: 'the Central Bank of the UAE', region: 'the United Arab Emirates', crypto: false },
-  SAR: { issuer: 'the Saudi Central Bank (SAMA)', region: 'Saudi Arabia', crypto: false },
-  SGD: { issuer: 'the Monetary Authority of Singapore', region: 'Singapore', crypto: false },
-  HKD: { issuer: 'the Hong Kong Monetary Authority', region: 'Hong Kong', crypto: false },
-  NZD: { issuer: 'the Reserve Bank of New Zealand', region: 'New Zealand', crypto: false },
-  MXN: { issuer: 'the Bank of Mexico', region: 'Mexico', crypto: false },
-  BRL: { issuer: 'the Central Bank of Brazil', region: 'Brazil', crypto: false },
-  ZAR: { issuer: 'the South African Reserve Bank', region: 'South Africa', crypto: false },
-  TRY: { issuer: 'the Central Bank of the Republic of Turkey', region: 'Turkey', crypto: false },
-  KRW: { issuer: 'the Bank of Korea', region: 'South Korea', crypto: false },
-  PKR: { issuer: 'the State Bank of Pakistan', region: 'Pakistan', crypto: false },
-  BTC: { issuer: 'no central authority — it is a decentralized network', region: 'a global peer-to-peer network', crypto: true },
-  ETH: { issuer: 'no central authority — it is a decentralized network', region: 'a global peer-to-peer network', crypto: true }
+  USD: { issuer: 'the Federal Reserve', region: 'United States', symbol: '$', subunit: '100 cents', crypto: false },
+  EUR: { issuer: 'the European Central Bank', region: 'the Eurozone (20 EU countries)', symbol: '€', subunit: '100 cents', crypto: false },
+  GBP: { issuer: 'the Bank of England', region: 'the United Kingdom', symbol: '£', subunit: '100 pence', crypto: false },
+  JPY: { issuer: 'the Bank of Japan', region: 'Japan', symbol: '¥', subunit: '100 sen (historical)', crypto: false },
+  CAD: { issuer: 'the Bank of Canada', region: 'Canada', symbol: 'CA$', subunit: '100 cents', crypto: false },
+  AUD: { issuer: 'the Reserve Bank of Australia', region: 'Australia', symbol: 'A$', subunit: '100 cents', crypto: false },
+  CHF: { issuer: 'the Swiss National Bank', region: 'Switzerland', symbol: 'CHF', subunit: '100 rappen', crypto: false },
+  CNY: { issuer: "the People's Bank of China", region: 'mainland China', symbol: '¥', subunit: '10 jiao / 100 fen', crypto: false },
+  INR: { issuer: 'the Reserve Bank of India', region: 'India', symbol: '₹', subunit: '100 paise', crypto: false },
+  BDT: { issuer: 'Bangladesh Bank', region: 'Bangladesh', symbol: '৳', subunit: '100 poisha', crypto: false },
+  AED: { issuer: 'the Central Bank of the UAE', region: 'the United Arab Emirates', symbol: 'د.إ', subunit: '100 fils', crypto: false },
+  SAR: { issuer: 'the Saudi Central Bank (SAMA)', region: 'Saudi Arabia', symbol: '﷼', subunit: '100 halalas', crypto: false },
+  SGD: { issuer: 'the Monetary Authority of Singapore', region: 'Singapore', symbol: 'S$', subunit: '100 cents', crypto: false },
+  HKD: { issuer: 'the Hong Kong Monetary Authority', region: 'Hong Kong', symbol: 'HK$', subunit: '100 cents', crypto: false },
+  NZD: { issuer: 'the Reserve Bank of New Zealand', region: 'New Zealand', symbol: 'NZ$', subunit: '100 cents', crypto: false },
+  MXN: { issuer: 'the Bank of Mexico', region: 'Mexico', symbol: '$', subunit: '100 centavos', crypto: false },
+  BRL: { issuer: 'the Central Bank of Brazil', region: 'Brazil', symbol: 'R$', subunit: '100 centavos', crypto: false },
+  ZAR: { issuer: 'the South African Reserve Bank', region: 'South Africa', symbol: 'R', subunit: '100 cents', crypto: false },
+  TRY: { issuer: 'the Central Bank of the Republic of Turkey', region: 'Turkey', symbol: '₺', subunit: '100 kuruş', crypto: false },
+  KRW: { issuer: 'the Bank of Korea', region: 'South Korea', symbol: '₩', subunit: '100 jeon (historical)', crypto: false },
+  PKR: { issuer: 'the State Bank of Pakistan', region: 'Pakistan', symbol: '₨', subunit: '100 paisa', crypto: false },
+  BTC: { issuer: 'no central authority — it is a decentralized network', region: 'a global peer-to-peer network', symbol: '₿', subunit: '100,000,000 satoshis', crypto: true },
+  ETH: { issuer: 'no central authority — it is a decentralized network', region: 'a global peer-to-peer network', symbol: 'Ξ', subunit: '10^18 wei', crypto: true }
 };
 
 const PAIR_CONTEXT = {
@@ -546,6 +546,15 @@ for (const pair of POPULAR_PAIRS) {
             <li><a href="/guides/international-money-transfer-mistakes" style="color: #2563eb; font-weight: 600;">7 Costly Money Transfer Mistakes to Avoid</a> &mdash; Dynamic Currency Conversion, weekend spreads, and SWIFT fees.</li>
           </ul>`;
 
+    const invRateStr = getRateStr({ from: pair.to, to: pair.from }, inverseRate);
+    const relatedPairLinks = POPULAR_PAIRS
+      .filter((op) => `${op.from}-${op.to}` !== `${pair.from}-${pair.to}` && (op.from === pair.from || op.to === pair.to || op.from === pair.to))
+      .slice(0, 6)
+      .map((op) => {
+        const oSlug = `${op.from.toLowerCase()}-to-${op.to.toLowerCase()}`;
+        return `<a href="/${oSlug}" style="padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; color: #2563eb; font-weight: 600; text-decoration: none; font-size: 13px;">${op.from} to ${op.to}</a>`;
+      }).join('');
+
     const pairMainHtml = `
       <main style="max-width: 1000px; margin: 40px auto; padding: 0 16px; font-family: system-ui, -apple-system, sans-serif;">
         <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
@@ -569,15 +578,32 @@ for (const pair of POPULAR_PAIRS) {
           <p style="color: #475569; line-height: 1.6; margin-bottom: 16px;">${intro}</p>
           <p style="color: #475569; line-height: 1.6; margin-bottom: 16px;">${bankFeeLine}</p>
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
-            <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 0; margin-bottom: 8px;">Key Currency Pair Information</h3>
+            <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 0; margin-bottom: 8px;">Currency Profiles &amp; Key ${pair.from}/${pair.to} Information</h3>
             <ul style="color: #475569; line-height: 1.8; margin: 0; padding-left: 20px;">
-              <li><strong>Base Currency:</strong> ${fromName} (${pair.from}) &mdash; ${fromMeta.region || 'n/a'}</li>
-              <li><strong>Quote Currency:</strong> ${toName} (${pair.to}) &mdash; ${toMeta.region || 'n/a'}</li>
-              <li><strong>Calculation Formula:</strong> Amount (${pair.to}) = Amount (${pair.from}) &times; ${rateStr}</li>
+              <li><strong>Base Currency:</strong> ${fromName} (Code: ${pair.from}, Symbol: ${fromMeta.symbol || pair.from}, 1 ${pair.from} = ${fromMeta.subunit || '100 subunits'}) &mdash; Used in ${fromMeta.region || 'n/a'}</li>
+              <li><strong>Quote Currency:</strong> ${toName} (Code: ${pair.to}, Symbol: ${toMeta.symbol || pair.to}, 1 ${pair.to} = ${toMeta.subunit || '100 subunits'}) &mdash; Used in ${toMeta.region || 'n/a'}</li>
+              <li><strong>Conversion &amp; Inverse Formula:</strong> Amount (${pair.to}) = Amount (${pair.from}) &times; ${rateStr} &nbsp;|&nbsp; Inverse rate: 1 ${pair.to} = ${invRateStr} ${pair.from}</li>
             </ul>
           </div>
           ${amountsTableHtml}
           ${renderTrendHtml(pair, HISTORY)}
+          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+            <h3 style="font-size: 1.125rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 10px;">How ${pair.from} to ${pair.to} Conversion Works &amp; What Moves the Rate</h3>
+            <p style="color: #475569; font-size: 14px; line-height: 1.65; margin: 0 0 10px 0;">
+              ${isCryptoPair
+                ? `The ${pair.from}/${pair.to} price reflects supply and demand across global spot exchanges, liquidity depth, and macro risk sentiment.`
+                : `The ${pair.from}/${pair.to} exchange rate moves continuously based on interest-rate decisions by ${fromMeta.issuer || 'the base central bank'} and ${toMeta.issuer || 'the quote central bank'}, inflation data, and cross-border trade and remittance flows.`}
+            </p>
+            <p style="color: #475569; font-size: 14px; line-height: 1.65; margin: 0;">
+              ${isCryptoPair
+                ? `When converting ${pair.from} to ${pair.to} for personal transfers or accounting records, compare spot execution prices, network fees, and withdrawal spreads across venues.`
+                : `Whether you are scheduling international money transfers (one-off or bulk business payments), checking IBAN/SWIFT wire costs, or reconciling invoices in an ERP or accounting system, compare your provider&apos;s margins, fees, and estimated delivery times against the ${pair.from}/${pair.to} mid-market benchmark above.`}
+            </p>
+          </div>
+          ${relatedPairLinks ? `<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+            <h3 style="font-size: 1.125rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 10px;">Popular ${pair.from} &amp; Related Currency Pairings</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">${relatedPairLinks}</div>
+          </div>` : ''}
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
             <h3 style="font-size: 1.125rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 10px;">Relevant Guides for ${pair.from} to ${pair.to}</h3>
             ${contextualGuidesHtml}
