@@ -385,5 +385,160 @@ export const GUIDES: GuideArticle[] = [
         answer: 'Yes. For larger international wires (often $10,000+), many commercial banks allow branch managers or FX treasury desks to quote a tighter spread closer to the interbank rate.'
       }
     ]
+  },
+  {
+    id: 'guide-7',
+    slug: 'how-to-calculate-exchange-rates',
+    title: 'How to Calculate International Currency Exchange Rates (Formula & Examples)',
+    seoTitle: 'How to Calculate Exchange Rates: Formula',
+    subtitle: 'Learn the exact formula to convert any currency pair, compute inverse exchange rates, and measure hidden bank spreads.',
+    author: 'CurrenFlow Editorial Team',
+    authorRole: 'Product & Market Research',
+    date: 'December 8, 2026',
+    readTime: '5 min read',
+    category: 'Forex Education',
+    summary: 'Step-by-step guide on how to calculate international currency exchange rates, inverse conversions, and bank spread markups with worked examples.',
+    keyTakeaways: [
+      'Direct conversion formula: Target Amount = Source Amount × Exchange Rate (e.g., 100 USD × 84.40 INR/USD = 8,440 INR).',
+      'Inverse rate formula: Inverse Rate = 1 ÷ Exchange Rate (e.g., if 1 USD = 0.92 EUR, then 1 EUR = 1 ÷ 0.92 = 1.0870 USD).',
+      'Cross-rate formula: When converting two non-USD currencies via USD, divide or multiply their USD rates consistently.',
+      'To calculate a bank’s hidden markup percentage: ((Mid-Market Rate − Bank Rate) ÷ Mid-Market Rate) × 100.'
+    ],
+    content: [
+      {
+        heading: 'The Core Currency Conversion Formula',
+        paragraphs: [
+          'Every international currency conversion uses a single multiplication formula: Target Amount = Source Amount × Quoted Exchange Rate.',
+          'In a currency pair like USD/INR = 84.40, the first currency (USD) is the base currency (always equal to 1 unit) and the second currency (INR) is the quote currency. Multiplying your USD amount by 84.40 gives you the exact amount in Indian Rupees.',
+          'For example, converting $500 USD to INR at 84.40 gives 500 × 84.40 = ₹42,200 INR at the live mid-market rate.'
+        ],
+        callout: {
+          type: 'info',
+          title: 'Quick Formula Summary',
+          text: 'Forward: Target = Source × Rate. Reverse (Inverse): Source = Target ÷ Rate (or Target × (1 ÷ Rate)).'
+        }
+      },
+      {
+        heading: 'How to Calculate an Inverse Exchange Rate',
+        paragraphs: [
+          'If you know 1 USD = 0.92 EUR and want to convert Euros back to US Dollars, take the reciprocal: 1 ÷ 0.92 = 1.0870 USD per EUR.',
+          'Multiply €250 EUR by 1.0870 to get $271.75 USD. CurrenFlow automatically displays both the forward and inverse rates on every currency pair page.'
+        ],
+        table: {
+          headers: ['Calculation Type', 'Formula', 'Worked Example (1 USD = 84.40 INR)'],
+          rows: [
+            ['Forward Conversion', 'Amount × Rate', '$1,000 × 84.40 = ₹84,400'],
+            ['Inverse Rate', '1 ÷ Rate', '1 ÷ 84.40 = 0.01185 USD per INR'],
+            ['Reverse Conversion', 'Target Amount ÷ Rate', '₹50,000 ÷ 84.40 = $592.42'],
+            ['Bank Markup %', '((Mid − Bank) ÷ Mid) × 100', '((84.40 − 81.87) ÷ 84.40) × 100 = 3.0%']
+          ]
+        }
+      }
+    ],
+    faq: [
+      {
+        question: 'How do you calculate international currency exchange rates manually?',
+        answer: 'Multiply the amount in your starting currency by the live exchange rate (Target = Source × Rate). To convert in the opposite direction, divide by the exchange rate.'
+      },
+      {
+        question: 'How do I calculate if a bank is overcharging me on exchange rates?',
+        answer: 'Compare the rate your bank offers against the live mid-market rate on CurrenFlow using ((Mid-Market − Bank Rate) ÷ Mid-Market) × 100.'
+      }
+    ]
+  },
+  {
+    id: 'guide-8',
+    slug: 'best-currency-converter-for-travelers',
+    title: 'Best Currency Converter for International Travelers: Avoid Airport & Card Markups',
+    seoTitle: 'Best Currency Converter for Travelers',
+    subtitle: 'How travelers can check real-time mid-market rates without registration, avoid Dynamic Currency Conversion, and save on overseas spending.',
+    author: 'CurrenFlow Editorial Team',
+    authorRole: 'Product & Market Research',
+    date: 'December 8, 2026',
+    readTime: '5 min read',
+    category: 'Money Transfers',
+    summary: 'Why international travelers use CurrenFlow for live mid-market rates without registration, avoiding Dynamic Currency Conversion and airport markups.',
+    keyTakeaways: [
+      'Always choose to pay in the local currency at foreign ATMs and card terminals to avoid Dynamic Currency Conversion (DCC) markups of 4%–12%.',
+      'Airport currency kiosks routinely embed 8%–15% spreads; check the live mid-market rate on CurrenFlow before exchanging cash.',
+      'CurrenFlow works instantly in any mobile browser across 160+ currencies with zero registration or app download required.'
+    ],
+    content: [
+      {
+        heading: 'What International Travelers Need in a Currency Converter',
+        paragraphs: [
+          'When traveling abroad, you need fast, reliable exchange rates at checkout counters, restaurants, and ATMs—without creating an account, watching intrusive pop-ups, or guessing whether a vendor’s rate is fair.',
+          'CurrenFlow loads instantly on mobile with 160+ world currencies, pre-computed quick-reference tables (10, 50, 100, 500 units), and live mid-market benchmarks refreshed from open.er-api.com.'
+        ]
+      },
+      {
+        heading: 'The #1 Travel Trap: Dynamic Currency Conversion (DCC)',
+        paragraphs: [
+          'When paying by card abroad, terminals often ask: "Pay in your home currency (USD) or local currency (EUR/JPY/MXN)?" Always select the local currency.',
+          'Paying in your home currency triggers Dynamic Currency Conversion, letting the merchant’s processor invent an inflated exchange rate that often costs 4% to 12% extra. Checking CurrenFlow’s mid-market rate takes 5 seconds and shows the exact markup.'
+        ],
+        callout: {
+          type: 'warning',
+          title: 'Traveler Golden Rule',
+          text: 'Always decline "guaranteed home-currency conversion" at ATMs and POS terminals—choose local currency and let your card network (Visa/Mastercard) convert at near mid-market rates.'
+        }
+      }
+    ],
+    faq: [
+      {
+        question: 'What makes CurrenFlow a good currency converter for travelers?',
+        answer: 'CurrenFlow is 100% free, requires no registration, supports 160+ currencies, and shows live mid-market rates plus quick conversion tables so travelers can spot airport and ATM markups instantly.'
+      },
+      {
+        question: 'Should I pay in local currency or my home currency when traveling?',
+        answer: 'Always pay in the local currency. Choosing your home currency triggers Dynamic Currency Conversion (DCC), which typically adds a 4% to 12% hidden markup.'
+      }
+    ]
+  },
+  {
+    id: 'guide-9',
+    slug: 'currenflow-vs-xe-and-bank-converters',
+    title: 'Best Alternatives to XE Currency Converter: CurrenFlow vs XE & Banks',
+    seoTitle: 'Best Alternatives to XE Currency Converter',
+    subtitle: 'An objective comparison of free online currency converters—mid-market accuracy, registration requirements, speed, and fee transparency.',
+    author: 'CurrenFlow Editorial Team',
+    authorRole: 'Product & Market Research',
+    date: 'December 8, 2026',
+    readTime: '5 min read',
+    category: 'Banking Fees',
+    summary: 'Compare CurrenFlow vs XE, Wise, and commercial bank converters: live mid-market rates, 160+ currencies, zero registration, and transparent fee math.',
+    keyTakeaways: [
+      'CurrenFlow provides instant live mid-market rates for 160+ fiat and crypto pairs with zero registration or paywalls.',
+      'Unlike transfer-led platforms that push account sign-ups, CurrenFlow focuses purely on transparent rate checks, 13-week trend charts, and bank spread comparisons.',
+      'Side-by-side bank markup tables show how much a typical 3.5% retail spread costs on every transfer amount.'
+    ],
+    content: [
+      {
+        heading: 'Why Users Look for Alternatives to XE Currency Converter',
+        paragraphs: [
+          'XE, OANDA, and X-Rates are well-known currency tools, but many users look for faster, cleaner alternatives without heavy transfer upsells, login prompts, or cluttered interfaces.',
+          'CurrenFlow is built as a lightweight, zero-registration mid-market currency converter covering 160+ world currencies (including USD, EUR, GBP, INR, PKR, BDT, AED, SAR, CAD, AUD, JPY, MXN, and BTC/ETH) with built-in bank fee comparison tables.'
+        ],
+        table: {
+          headers: ['Feature', 'CurrenFlow', 'Traditional Bank Converters', 'Transfer-First Apps'],
+          rows: [
+            ['Rate Type', 'Live Mid-Market (0% markup)', 'Retail TT Buying/Selling (2%–5% spread)', 'Mid-Market + transfer fee'],
+            ['Registration Required', 'None (100% instant)', 'Often requires login', 'Required to send'],
+            ['Currencies Supported', '160+ fiat & major crypto', 'Limited corridors', '40–70 corridors'],
+            ['Bank Markup Comparison', 'Built-in on every pair', 'Not shown', 'Limited']
+          ]
+        }
+      }
+    ],
+    faq: [
+      {
+        question: 'Is CurrenFlow a free alternative to XE Currency Converter?',
+        answer: 'Yes. CurrenFlow is completely free with no registration required, offering live mid-market exchange rates for 160+ currencies, 13-week historical charts, and bank spread comparisons.'
+      },
+      {
+        question: 'How does CurrenFlow keep rates accurate without charging users?',
+        answer: 'CurrenFlow aggregates live interbank fiat rates from open.er-api.com and crypto spot prices from Coinbase, displaying the true mid-market benchmark with zero retail markup.'
+      }
+    ]
   }
 ];

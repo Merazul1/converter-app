@@ -1,6 +1,6 @@
 # CurrenFlow
 
-> Free currency converter using mid-market exchange rates for 160+ currencies, plus guides on bank FX markups, mid-market vs retail rates and international transfers. Rates come from open.er-api.com and are indicative, not financial advice.
+> Free online currency converter without registration using live mid-market exchange rates for 160+ currencies, built for international travelers, remittances, and bank fee comparisons. Rates come from open.er-api.com and are indicative, not financial advice.
 
 ## Popular conversions
 - [USD to PKR](https://www.currenflow.com/usd-to-pkr): US Dollar to Pakistani Rupee
@@ -17,6 +17,10 @@
 - [How central banks impact forex](https://www.currenflow.com/guides/how-central-banks-impact-forex)
 - [International money transfer mistakes](https://www.currenflow.com/guides/international-money-transfer-mistakes)
 - [Currency pairs, spreads and pips](https://www.currenflow.com/guides/understanding-currency-pairs-forex-spreads)
+- [Bank exchange rates vs mid-market](https://www.currenflow.com/guides/bank-exchange-rates-vs-mid-market)
+- [How to calculate international currency exchange rates](https://www.currenflow.com/guides/how-to-calculate-exchange-rates)
+- [Best currency converter for international travelers](https://www.currenflow.com/guides/best-currency-converter-for-travelers)
+- [Best alternatives to XE currency converter](https://www.currenflow.com/guides/currenflow-vs-xe-and-bank-converters)
 
 ## About
 - [About and methodology](https://www.currenflow.com/about)

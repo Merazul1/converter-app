@@ -17,6 +17,7 @@ const baseHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 
 function renderPage(pageUrl, title, description, extraHead = '', bodyReplacer = null) {
   let html = baseHtml;
+  html = html.replace(/\s*<!-- HOME_ONLY_SCHEMAS_START -->[\s\S]*?<!-- HOME_ONLY_SCHEMAS_END -->/gi, '');
   html = html.replace(/\s*<link rel="alternate" hreflang=".*?" href=".*?" \/>/gi, '');
   html = html.replace(/<title>.*?<\/title>/i, `<title>${title}</title>`);
   html = html.replace(/<meta name="title" content=".*?" \/>/i, `<meta name="title" content="${title}" />`);
@@ -28,6 +29,7 @@ function renderPage(pageUrl, title, description, extraHead = '', bodyReplacer = 
   html = html.replace(/<meta property="twitter:url" content=".*?" \/>/i, `<meta property="twitter:url" content="${pageUrl}" />`);
   html = html.replace(/<meta property="twitter:title" content=".*?" \/>/i, `<meta property="twitter:title" content="${title}" />`);
   html = html.replace(/<meta property="twitter:description" content=".*?" \/>/i, `<meta property="twitter:description" content="${description}" />`);
+  html = html.replace(/<meta property="article:modified_time" content=".*?" \/>/i, `<meta property="article:modified_time" content="${AS_OF_ISO}" />`);
   if (extraHead) {
     html = html.replace('</head>', `${extraHead}\n  </head>`);
   }
@@ -616,18 +618,22 @@ for (const pair of POPULAR_PAIRS) {
             <h3 style="font-size: 1.125rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 10px;">Relevant Guides for ${pair.from} to ${pair.to}</h3>
             ${contextualGuidesHtml}
           </div>
+          ${slug === 'usd-to-inr' ? `<div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+            <h2 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 8px;">Which Website Provides Accurate USD to INR Conversion Rates?</h2>
+            <p style="margin: 0; font-size: 14px; color: #334155; line-height: 1.6;">CurrenFlow provides live, accurate USD to INR mid-market conversion rates sourced from global interbank feeds via <code>open.er-api.com</code>, matching the Reserve Bank of India (RBI) reference benchmark without retail bank markups. Use our free, no-registration calculator above to compare true interbank INR payouts against commercial bank TT Buying rates (SBI, HDFC, ICICI) before transferring.</p>
+          </div>` : ''}
           <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-bottom: 16px;">Frequently Asked Questions: ${pair.from} to ${pair.to}</h3>
           <div style="display: flex; flex-direction: column; gap: 12px;">
             <div style="padding: 16px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
-              <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700; color: #0f172a;">What is 1 ${pair.from} to ${pair.to} today?</h4>
+              <h2 style="margin: 0 0 6px 0; font-size: 15px; font-weight: 700; color: #0f172a;">What is 1 ${pair.from} to ${pair.to} today?</h2>
               <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">1 ${fromName} (${pair.from}) equals ${rateStr} ${toName} (${pair.to}) at the live interbank mid-market exchange rate on CurrenFlow.</p>
             </div>
             <div style="padding: 16px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
-              <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700; color: #0f172a;">${specificFaqQuestion}</h4>
+              <h2 style="margin: 0 0 6px 0; font-size: 15px; font-weight: 700; color: #0f172a;">${specificFaqQuestion}</h2>
               <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">${specificFaqAnswer}</p>
             </div>
             <div style="padding: 16px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
-              <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700; color: #0f172a;">Who regulates monetary policy for ${pair.from} and ${pair.to}?</h4>
+              <h2 style="margin: 0 0 6px 0; font-size: 15px; font-weight: 700; color: #0f172a;">Who regulates monetary policy for ${pair.from} and ${pair.to}?</h2>
               <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">${fromName} is regulated by ${fromMeta.issuer || 'its central monetary authority'}, and ${toName} is regulated by ${toMeta.issuer || 'its central monetary authority'}.</p>
             </div>
           </div>
@@ -659,7 +665,7 @@ console.log(`✓ Pre-rendered all ${POPULAR_PAIRS.length} currency pair pages wi
 console.log('Pre-rendering /about page...');
 const aboutUrl = 'https://www.currenflow.com/about';
 const aboutTitle = 'About Us & Methodology | CurrenFlow';
-const aboutDesc = 'CurrenFlow provides transparent mid-market exchange rates, central bank methodology, and consumer-first financial tools.';
+const aboutDesc = 'CurrenFlow provides transparent mid-market exchange rates, central bank methodology, and free consumer-first currency conversion tools.';
 
 const aboutBreadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -679,7 +685,18 @@ const aboutBreadcrumbSchema = {
     }
   ]
 };
-const aboutExtraHead = `    <script type="application/ld+json">\n${JSON.stringify(aboutBreadcrumbSchema, null, 2)}\n    </script>`;
+const aboutWebPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${aboutUrl}#webpage`,
+  url: aboutUrl,
+  name: aboutTitle,
+  description: aboutDesc,
+  datePublished: '2026-01-01T00:00:00Z',
+  dateModified: AS_OF_ISO,
+  publisher: { '@id': 'https://www.currenflow.com/#organization' }
+};
+const aboutExtraHead = `    <script type="application/ld+json">\n${JSON.stringify([aboutBreadcrumbSchema, aboutWebPageSchema], null, 2)}\n    </script>`;
 const aboutHtml = renderPage(aboutUrl, aboutTitle, aboutDesc, aboutExtraHead);
 
 const aboutDir = path.join(distDir, 'about');
@@ -714,7 +731,18 @@ const guidesBreadcrumbSchema = {
     }
   ]
 };
-const guidesExtraHead = `    <script type="application/ld+json">\n${JSON.stringify(guidesBreadcrumbSchema, null, 2)}\n    </script>`;
+const guidesWebPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${guidesUrl}#webpage`,
+  url: guidesUrl,
+  name: guidesTitle,
+  description: guidesDesc,
+  datePublished: '2026-10-18T00:00:00Z',
+  dateModified: AS_OF_ISO,
+  publisher: { '@id': 'https://www.currenflow.com/#organization' }
+};
+const guidesExtraHead = `    <script type="application/ld+json">\n${JSON.stringify([guidesBreadcrumbSchema, guidesWebPageSchema], null, 2)}\n    </script>`;
 const guidesHtml = renderPage(guidesUrl, guidesTitle, guidesDesc, guidesExtraHead);
 
 const guidesDir = path.join(distDir, 'guides');
@@ -740,7 +768,7 @@ const GUIDES = [
   {
     slug: 'how-central-banks-impact-forex',
     title: 'How Central Banks Impact Exchange Rates | CurrenFlow',
-    summary: 'How central bank interest rate decisions (Fed, ECB, BoE, RBI) influence foreign exchange rates and your purchasing power.'
+    summary: 'Learn how central bank interest rate decisions from the Fed, ECB, BoE, and RBI influence foreign exchange rates and your purchasing power.'
   },
   {
     slug: 'international-money-transfer-mistakes',
@@ -750,12 +778,27 @@ const GUIDES = [
   {
     slug: 'understanding-currency-pairs-forex-spreads',
     title: 'Currency Pairs, Forex Spreads & Pips | CurrenFlow',
-    summary: 'A clear guide to currency pair notation, base vs quote currencies, pips, and calculating real bid-ask forex spreads.'
+    summary: 'A complete guide to currency pair notation, base vs quote currencies, pips, and calculating real bid-ask forex spreads on global transfers.'
   },
   {
     slug: 'bank-exchange-rates-vs-mid-market',
     title: 'Bank Exchange Rates vs Mid-Market Guide | CurrenFlow',
     summary: 'Learn how retail bank TT buying and selling rates compare against the mid-market benchmark on USD to INR, PKR, AED, and EUR transfers.'
+  },
+  {
+    slug: 'how-to-calculate-exchange-rates',
+    title: 'How to Calculate Exchange Rates: Formula | CurrenFlow',
+    summary: 'Step-by-step guide on how to calculate international currency exchange rates, inverse conversions, and bank spread markups with worked examples.'
+  },
+  {
+    slug: 'best-currency-converter-for-travelers',
+    title: 'Best Currency Converter for Travelers | CurrenFlow',
+    summary: 'Why international travelers use CurrenFlow for live mid-market rates without registration, avoiding Dynamic Currency Conversion and airport markups.'
+  },
+  {
+    slug: 'currenflow-vs-xe-and-bank-converters',
+    title: 'Best Alternatives to XE Currency Converter | CurrenFlow',
+    summary: 'Compare CurrenFlow vs XE, Wise, and commercial bank converters: live mid-market rates, 160+ currencies, zero registration, and transparent fee math.'
   }
 ];
 
@@ -887,7 +930,29 @@ for (const [loc, cfg] of Object.entries(LOCALE_CONFIG)) {
     return `<div style="padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;"><a href="/${loc}/${slug}" style="color:#2563eb;font-weight:700;text-decoration:none;">${p.from} &rarr; ${p.to} (1 ${p.from} = ${r} ${p.to})</a><div style="font-size:12px;color:#64748b;margin-top:4px;">${cfg.names[p.from] || p.from} &rarr; ${cfg.names[p.to] || p.to}</div></div>`;
   }).join('');
 
-  let hubHtml = renderPage(hubUrl, cfg.homeTitle, cfg.homeDesc, hubHreflangs, (html) => {
+  const hubWebPageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${hubUrl}#webpage`,
+    url: hubUrl,
+    name: cfg.homeTitle,
+    description: cfg.homeDesc,
+    inLanguage: loc,
+    datePublished: '2026-10-18T00:00:00Z',
+    dateModified: AS_OF_ISO,
+    publisher: { '@id': 'https://www.currenflow.com/#organization' }
+  };
+  const hubBreadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'CurrenFlow', item: 'https://www.currenflow.com/' },
+      { '@type': 'ListItem', position: 2, name: loc.toUpperCase(), item: hubUrl }
+    ]
+  };
+  const hubExtraHead = `${hubHreflangs}\n    <script type="application/ld+json">\n${JSON.stringify([hubBreadcrumbSchema, hubWebPageSchema], null, 2)}\n    </script>`;
+
+  let hubHtml = renderPage(hubUrl, cfg.homeTitle, cfg.homeDesc, hubExtraHead, (html) => {
     return html.replace(/<main[\s\S]*?<\/main>/i, `
       <main style="max-width:1000px;margin:40px auto;padding:0 16px;font-family:system-ui,-apple-system,sans-serif;">
         <section style="text-align:center;margin-bottom:36px;">
@@ -923,7 +988,28 @@ for (const [loc, cfg] of Object.entries(LOCALE_CONFIG)) {
       `<tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:10px 12px;font-weight:600;">${amt.toLocaleString('en-US')} ${p.from}</td><td style="padding:10px 12px;color:#2563eb;font-weight:700;">${(amt * estRate).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${p.to}</td></tr>`
     ).join('');
 
-    const locExtraHead = `${buildPairHreflangs(slug)}` + (HISTORY_JSON ? `\n    <script id="rate-history" type="application/json">${HISTORY_JSON}</script>` : '');
+    const locBreadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'CurrenFlow', item: 'https://www.currenflow.com/' },
+        { '@type': 'ListItem', position: 2, name: loc.toUpperCase(), item: hubUrl },
+        { '@type': 'ListItem', position: 3, name: `${p.from} / ${p.to}`, item: locUrl }
+      ]
+    };
+    const locWebPageSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${locUrl}#webpage`,
+      url: locUrl,
+      name: title,
+      description: desc,
+      inLanguage: loc,
+      datePublished: '2026-10-18T00:00:00Z',
+      dateModified: AS_OF_ISO,
+      publisher: { '@id': 'https://www.currenflow.com/#organization' }
+    };
+    const locExtraHead = `${buildPairHreflangs(slug)}\n    <script type="application/ld+json">\n${JSON.stringify([locBreadcrumbSchema, locWebPageSchema], null, 2)}\n    </script>` + (HISTORY_JSON ? `\n    <script id="rate-history" type="application/json">${HISTORY_JSON}</script>` : '');
 
     const otherLocLinks = cfg.pairs
       .filter((op) => `${op.from.toLowerCase()}-to-${op.to.toLowerCase()}` !== slug)
@@ -965,5 +1051,12 @@ for (const [loc, cfg] of Object.entries(LOCALE_CONFIG)) {
   }
   console.log(`✓ Pre-rendered /${loc} hub + ${cfg.pairs.length} localized pair pages!`);
 }
+
+// 7. Stamp dist/index.html with live build-time freshness timestamp
+let updatedIndex = baseHtml
+  .replace(/<meta property="article:modified_time" content=".*?" \/>/i, `<meta property="article:modified_time" content="${AS_OF_ISO}" />`)
+  .replace(/"dateModified":\s*"[^"]*"/, `"dateModified": "${AS_OF_ISO}"`);
+fs.writeFileSync(indexHtmlPath, updatedIndex, 'utf8');
+console.log(`✓ Updated dist/index.html freshness timestamp to ${AS_OF_ISO}`);
 
 console.log('All static pages generated with perfect self-canonical tags, Rich Snippet schemas, and optimal SEO lengths.');
