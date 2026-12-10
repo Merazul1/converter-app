@@ -16,6 +16,7 @@ import { AboutPage } from './components/AboutPage';
 import { GuidesHubPage } from './components/GuidesHubPage';
 import { GuideArticlePage } from './components/GuideArticlePage';
 import { Footer } from './components/Footer';
+import { InstallPwaBanner } from './components/InstallPwaBanner';
 import type { RatesData } from './types/currency';
 import { fetchExchangeRates, convertCurrency } from './services/currencyService';
 import { CURRENCIES, POPULAR_PAIRS } from './data/currencies';
@@ -669,6 +670,8 @@ export function App() {
         onOpenGuides={() => navigateTo('/guides', 'guides')}
         onSelectGuide={navigateToGuide}
       />
+
+      <InstallPwaBanner />
     </div>
   );
 }
