@@ -1,11 +1,13 @@
 import React from 'react';
 import { formatNumber } from '../services/currencyService';
+import type { TranslationDict } from '../i18n/translations';
 
 interface ConversionTableProps {
   fromCurrency: string;
   toCurrency: string;
   rate: number;
   inverseRate: number;
+  t?: TranslationDict;
 }
 
 export const ConversionTable: React.FC<ConversionTableProps> = ({
@@ -13,6 +15,7 @@ export const ConversionTable: React.FC<ConversionTableProps> = ({
   toCurrency,
   rate,
   inverseRate,
+  t,
 }) => {
   let tableValues = [1, 5, 10, 25, 50, 100, 250, 500, 1000, 5000];
   if (toCurrency === 'PKR' || fromCurrency === 'PKR') {
@@ -27,10 +30,14 @@ export const ConversionTable: React.FC<ConversionTableProps> = ({
     <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200/80">
       <div className="mb-6">
         <h3 className="text-xl font-bold text-slate-900">
-          Live {fromCurrency} to {toCurrency} Exchange Rate Table (Today)
+          {t
+            ? t.table.title.replace('{from}', fromCurrency).replace('{to}', toCurrency)
+            : `Live ${fromCurrency} to ${toCurrency} Exchange Rate Table (Today)`}
         </h3>
         <p className="text-sm text-slate-500 mt-1">
-          Quick calculation reference for popular {fromCurrency} to {toCurrency} and reverse conversions at today's mid-market rate.
+          {t
+            ? t.table.subtitle.replace('{from}', fromCurrency).replace('{to}', toCurrency)
+            : `Quick calculation reference for popular ${fromCurrency} to ${toCurrency} and reverse conversions at today's mid-market rate.`}
         </p>
       </div>
 

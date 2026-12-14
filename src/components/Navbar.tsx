@@ -1,23 +1,34 @@
 import React from 'react';
 import { Coins, BookOpen, Info } from 'lucide-react';
+import type { Language } from '../i18n/translations';
 
 interface NavbarProps {
+  lang?: Language;
   onOpenHome?: () => void;
   onOpenGuides?: () => void;
   onOpenAbout?: () => void;
 }
 
+const NAV_LABELS: Record<Language, { badge: string; converter: string; guides: string; about: string }> = {
+  en: { badge: 'Free Live Rates', converter: 'Converter', guides: 'Guides', about: 'About' },
+  es: { badge: 'Tasas en Vivo', converter: 'Conversor', guides: 'Guías', about: 'Acerca de' },
+  ar: { badge: 'أسعار مباشرة', converter: 'المحول', guides: 'الأدلة', about: 'حول الموقع' },
+};
+
 export const Navbar: React.FC<NavbarProps> = ({
+  lang = 'en',
   onOpenHome,
   onOpenGuides,
   onOpenAbout,
 }) => {
+  const labels = NAV_LABELS[lang];
+  const homeHref = lang === 'en' ? '/' : `/${lang}`;
   return (
     <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/80 transition-all">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Brand Logo */}
         <a
-          href="/"
+          href={homeHref}
           onClick={(e) => {
             if (onOpenHome) {
               e.preventDefault();
@@ -35,7 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               Curren<span className="text-blue-600">Flow</span>
             </span>
             <span className="hidden sm:inline-block ml-2 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-200">
-              Free Live Rates
+              {labels.badge}
             </span>
           </div>
         </a>
@@ -43,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Navigation Items */}
         <nav className="flex items-center gap-1 sm:gap-2 text-xs font-bold text-slate-700">
           <a
-            href="/"
+            href={homeHref}
             onClick={(e) => {
               if (onOpenHome) {
                 e.preventDefault();
@@ -52,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
             className="px-2.5 sm:px-3 py-1.5 rounded-xl hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
           >
-            Converter
+            {labels.converter}
           </a>
           <a
             href="/guides"
@@ -65,7 +76,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
           >
             <BookOpen size={14} className="text-blue-600" />
-            <span>Guides</span>
+            <span>{labels.guides}</span>
           </a>
           <a
             href="/about"
@@ -78,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
           >
             <Info size={14} className="text-emerald-600" />
-            <span>About</span>
+            <span>{labels.about}</span>
           </a>
         </nav>
       </div>

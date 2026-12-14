@@ -21,6 +21,7 @@ import type { RatesData } from './types/currency';
 import { fetchExchangeRates, convertCurrency } from './services/currencyService';
 import { CURRENCIES, POPULAR_PAIRS } from './data/currencies';
 import { GUIDES } from './data/guidesData';
+import { TRANSLATIONS, type Language } from './i18n/translations';
 import { TrendingUp, ShieldCheck, Sparkles, ArrowUp, BookOpen, Zap, CheckCircle2 } from 'lucide-react';
 
 type PageViewType = 'home' | 'privacy' | 'terms' | 'contact' | 'about' | 'guides' | 'guide-detail';
@@ -68,6 +69,13 @@ export function App() {
   const [activeLegalTab, setActiveLegalTab] = useState<LegalTab>('privacy');
   const [pageView, setPageView] = useState<PageViewType>('home');
   const [activeGuideSlug, setActiveGuideSlug] = useState<string | null>(null);
+  const [lang, setLang] = useState<Language>(() => {
+    if (typeof window !== 'undefined') {
+      const m = window.location.pathname.match(/^\/(es|ar)(\/|$)/i);
+      if (m) return m[1].toLowerCase() as Language;
+    }
+    return 'en';
+  });
 
   // Change currency pair and update URL without full page reload
   const updatePair = useCallback((from: string, to: string) => {
@@ -75,13 +83,16 @@ export function App() {
     setFromCurrency(from);
     setToCurrency(to);
     if (typeof window !== 'undefined') {
-      const newPath = `/${from.toLowerCase()}-to-${to.toLowerCase()}`;
+      const slug = `${from.toLowerCase()}-to-${to.toLowerCase()}`;
+      const isLocPair = lang !== 'en' && LOCALE_PAIR_SLUGS[lang].includes(slug);
+      const newPath = isLocPair ? `/${lang}/${slug}` : `/${slug}`;
+      if (!isLocPair && lang !== 'en') setLang('en');
       if (window.location.pathname !== newPath) {
         window.history.pushState({ from, to }, '', newPath);
       }
       window.scrollTo(0, 0);
     }
-  }, []);
+  }, [lang]);
 
   const navigateTo = useCallback((path: string, view: PageViewType) => {
     setPageView(view);
@@ -147,7 +158,26 @@ export function App() {
       }
     }
 
-    // 5. Check currency pair pathname: e.g. /usd-to-eur
+    // 5. Check localized hub (/es, /ar) and currency pair pathname: e.g. /usd-to-eur, /es/usd-to-eur
+    const locMatch = rawPath.match(/^\/(es|ar)(\/|$)/i);
+    const detectedLang: Language = locMatch ? (locMatch[1].toLowerCase() as Language) : 'en';
+    setLang(detectedLang);
+    document.documentElement.lang = detectedLang;
+    document.documentElement.dir = detectedLang === 'ar' ? 'rtl' : 'ltr';
+
+    if (rawPath === '/es') {
+      setFromCurrency('USD');
+      setToCurrency('MXN');
+      setPageView('home');
+      return;
+    }
+    if (rawPath === '/ar') {
+      setFromCurrency('USD');
+      setToCurrency('AED');
+      setPageView('home');
+      return;
+    }
+
     const pathMatch = rawPath.match(/\/([a-z]{3})-to-([a-z]{3})/i);
     if (pathMatch) {
       const from = pathMatch[1].toUpperCase();
@@ -176,9 +206,6 @@ export function App() {
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      document.documentElement.lang = 'en';
-      document.documentElement.dir = 'ltr';
-
       parseLocation();
 
       const handlePopState = () => parseLocation();
@@ -432,12 +459,14 @@ export function App() {
 
   const fromObj = CURRENCIES.find((c) => c.code === fromCurrency);
   const toObj = CURRENCIES.find((c) => c.code === toCurrency);
+  const t = TRANSLATIONS[lang];
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
       {/* Top Navbar */}
       <Navbar
-        onOpenHome={() => navigateTo('/', 'home')}
+        lang={lang}
+        onOpenHome={() => navigateTo(lang === 'en' ? '/' : `/${lang}`, 'home')}
         onOpenGuides={() => navigateTo('/guides', 'guides')}
         onOpenAbout={() => navigateTo('/about', 'about')}
       />
@@ -447,13 +476,25 @@ export function App() {
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto mb-8">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100/70 text-blue-700 border border-blue-200 mb-4">
-            <TrendingUp size={14} /> Free Live Rates
+            <TrendingUp size={14} /> {t.nav.freeLiveRates}
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
-            Convert <span className="text-blue-600">{fromCurrency}</span> to <span className="text-amber-500">{toCurrency}</span> at Live Market Rates
+            {lang === 'es' ? (
+              <>Convierte <span className="text-blue-600">{fromCurrency}</span> a <span className="text-amber-500">{toCurrency}</span> en Tiempo Real</>
+            ) : lang === 'ar' ? (
+              <>{t.converter.liveRateToday}: <span className="text-blue-600">{fromCurrency}</span> / <span className="text-amber-500">{toCurrency}</span></>
+            ) : (
+              <>Convert <span className="text-blue-600">{fromCurrency}</span> to <span className="text-amber-500">{toCurrency}</span> at Live Market Rates</>
+            )}
           </h1>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            Accurate, real-time mid-market currency exchange rates for <strong className="text-slate-900">{fromObj?.name || fromCurrency}</strong> to <strong className="text-slate-900">{toObj?.name || toCurrency}</strong>. Zero hidden banking fees, updated automatically every few minutes.
+            {lang === 'es' ? (
+              <>Tipos de cambio interbancarios precisos para <strong className="text-slate-900">{fromObj?.name || fromCurrency}</strong> a <strong className="text-slate-900">{toObj?.name || toCurrency}</strong>, sin comisiones bancarias ocultas.</>
+            ) : lang === 'ar' ? (
+              <>{t.footer.tagline}</>
+            ) : (
+              <>Accurate, real-time mid-market currency exchange rates for <strong className="text-slate-900">{fromObj?.name || fromCurrency}</strong> to <strong className="text-slate-900">{toObj?.name || toCurrency}</strong>. Zero hidden banking fees, updated automatically every few minutes.</>
+            )}
           </p>
 
           {/* Quick Popular Pair Shortcuts */}
@@ -505,6 +546,7 @@ export function App() {
             toCurrency={toCurrency}
             rate={rate}
             inverseRate={inverseRate}
+            t={lang === 'en' ? undefined : t}
           />
 
           {/* Unique per-pair 13-week trend (build-time history) */}
@@ -536,7 +578,7 @@ export function App() {
 
         {/* FAQ Accordion */}
         <div className="mb-10">
-          <FaqSection />
+          <FaqSection t={lang === 'en' ? undefined : t} />
         </div>
 
         {/* Pre-Footer Conversion & Trust Hub */}
