@@ -664,7 +664,7 @@ console.log(`✓ Pre-rendered all ${POPULAR_PAIRS.length} currency pair pages wi
 // 2. Pre-render About Us Page with Breadcrumbs
 console.log('Pre-rendering /about page...');
 const aboutUrl = 'https://www.currenflow.com/about';
-const aboutTitle = 'About Us & Methodology | CurrenFlow';
+const aboutTitle = 'About CurrenFlow - Exchange Rate Methodology & Mission';
 const aboutDesc = 'CurrenFlow provides transparent mid-market exchange rates, central bank methodology, and free consumer-first currency conversion tools.';
 
 const aboutBreadcrumbSchema = {
@@ -697,7 +697,23 @@ const aboutWebPageSchema = {
   publisher: { '@id': 'https://www.currenflow.com/#organization' }
 };
 const aboutExtraHead = `    <script type="application/ld+json">\n${JSON.stringify([aboutBreadcrumbSchema, aboutWebPageSchema], null, 2)}\n    </script>`;
-const aboutHtml = renderPage(aboutUrl, aboutTitle, aboutDesc, aboutExtraHead);
+const aboutSourcePath = path.resolve(__dirname, '../public/about.html');
+const aboutSourceHtml = fs.readFileSync(aboutSourcePath, 'utf8');
+const aboutMainMatch = aboutSourceHtml.match(/<div class="container">([\s\S]*?)<\/div>\s*\n\s*<footer>/i);
+const aboutMainHtml = aboutMainMatch
+  ? `<main style="max-width: 860px; margin: 40px auto; padding: 36px 28px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; color: #334155;">${aboutMainMatch[1]
+      .replace(/<a href="\/" class="back">[\s\S]*?<\/a>/i, '<nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;"><a href="/" style="color: #2563eb; text-decoration: none;">Home</a> &rsaquo; <span style="color: #0f172a; font-weight: 600;">About Us</span></nav>')
+      .replace(/class="badge"/g, 'style="display: inline-block; background: #eff6ff; color: #1d4ed8; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; border: 1px solid #bfdbfe;"')
+      .replace(/class="grid"/g, 'style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0;"')
+      .replace(/class="card"/g, 'style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px;"')
+      .replace(/class="card-title"/g, 'style="font-weight: 700; color: #0f172a; margin-bottom: 6px; font-size: 15px;"')
+      .replace(/class="card-text"/g, 'style="font-size: 14px; color: #64748b; margin: 0;"')
+      .replace(/class="highlight-box"/g, 'style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 16px; padding: 24px; margin: 24px 0;"')
+    }</main>`
+  : `<main style="max-width: 860px; margin: 40px auto; padding: 24px;"><h1>About CurrenFlow &amp; Our Data Methodology</h1><p>${escapeHtml(aboutDesc)}</p></main>`;
+const aboutHtml = renderPage(aboutUrl, aboutTitle, aboutDesc, aboutExtraHead, (html) =>
+  html.replace(/<main[\s\S]*?<\/main>/i, aboutMainHtml)
+);
 
 const aboutDir = path.join(distDir, 'about');
 if (!fs.existsSync(aboutDir)) {
@@ -710,7 +726,7 @@ console.log('✓ Pre-rendered /about and about.html');
 // 3. Pre-render Guides Knowledge Base Hub Page with Breadcrumbs
 console.log('Pre-rendering /guides hub page...');
 const guidesUrl = 'https://www.currenflow.com/guides';
-const guidesTitle = 'Forex & Currency Transfer Guides | CurrenFlow';
+const guidesTitle = 'Forex & Currency Transfer Guides - Save Fees | CurrenFlow';
 const guidesDesc = 'Expert foreign exchange guides: avoid hidden commercial bank markups, understand central bank rates, and save on global transfers.';
 
 const guidesBreadcrumbSchema = {
