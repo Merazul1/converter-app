@@ -742,8 +742,152 @@ const guidesWebPageSchema = {
   dateModified: AS_OF_ISO,
   publisher: { '@id': 'https://www.currenflow.com/#organization' }
 };
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+const guidesBaseJson = JSON.parse(
+  fs.readFileSync(path.resolve(__dirname, '../src/data/guidesData.json'), 'utf8')
+);
+const completeTransferGuideJson = JSON.parse(
+  fs.readFileSync(path.resolve(__dirname, '../src/data/completeTransferGuide.json'), 'utf8')
+);
+const ALL_GUIDES = [...guidesBaseJson, completeTransferGuideJson];
+
+function buildGuidesHubMain() {
+  const cards = ALL_GUIDES.map((g) => `
+          <article style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 12px; color: #64748b; margin-bottom: 10px;">
+                <span style="font-weight: 700; color: #1d4ed8;">${escapeHtml(g.category)}</span>
+                <span>${escapeHtml(g.readTime)}</span>
+              </div>
+              <h2 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0 0 10px 0; line-height: 1.35;">
+                <a href="/guides/${escapeHtml(g.slug)}" style="color: #0f172a; text-decoration: none;">${escapeHtml(g.title)}</a>
+              </h2>
+              <p style="font-size: 14px; color: #475569; line-height: 1.6; margin: 0 0 16px 0;">${escapeHtml(g.summary)}</p>
+            </div>
+            <div style="font-size: 13px; border-top: 1px solid #f1f5f9; padding-top: 12px; display: flex; justify-content: space-between;">
+              <span style="color: #64748b;">By ${escapeHtml(g.author)}</span>
+              <a href="/guides/${escapeHtml(g.slug)}" style="color: #2563eb; font-weight: 700; text-decoration: none;">Read Guide &rarr;</a>
+            </div>
+          </article>`).join('');
+
+  return `<main style="max-width: 1100px; margin: 40px auto; padding: 0 16px; font-family: system-ui, -apple-system, sans-serif;">
+        <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
+          <a href="/" style="color: #2563eb; text-decoration: none;">Home</a> &rsaquo;
+          <span style="color: #0f172a; font-weight: 600;">Guides</span>
+        </nav>
+        <section style="text-align: center; margin-bottom: 40px;">
+          <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; line-height: 1.25; margin-bottom: 14px;">Foreign Exchange &amp; International Transfer Guides</h1>
+          <p style="font-size: 1.05rem; color: #475569; max-width: 720px; margin: 0 auto; line-height: 1.6;">Practical, in-depth resources explaining how exchange rates work, payment rails, corridor regulations, and how to avoid hidden commercial bank markups.</p>
+        </section>
+        <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin-bottom: 40px;">${cards}
+        </section>
+        <section style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; text-align: center;">
+          <h2 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 8px;">Check Today&apos;s Live Mid-Market Exchange Rates</h2>
+          <p style="color: #475569; margin: 0 0 16px 0;">Benchmark your bank or transfer quote against 160+ world currencies on CurrenFlow with zero registration.</p>
+          <a href="/" style="display: inline-block; padding: 10px 20px; background: #2563eb; color: #ffffff; border-radius: 10px; font-weight: 700; text-decoration: none;">Launch Live Converter</a>
+        </section>
+      </main>`;
+}
+
+function buildGuideArticleMain(g) {
+  const takeawaysHtml = (g.keyTakeaways || [])
+    .map((item) => `<li style="margin-bottom: 8px; line-height: 1.6;">${escapeHtml(item)}</li>`)
+    .join('');
+
+  const sectionsHtml = (g.content || []).map((sec) => {
+    const paras = (sec.paragraphs || [])
+      .map((p) => `<p style="color: #334155; font-size: 15px; line-height: 1.75; margin: 0 0 14px 0;">${escapeHtml(p)}</p>`)
+      .join('');
+    let calloutHtml = '';
+    if (sec.callout) {
+      const bg = sec.callout.type === 'warning' ? '#fffbeb' : sec.callout.type === 'tip' ? '#ecfdf5' : '#eff6ff';
+      const brd = sec.callout.type === 'warning' ? '#fde68a' : sec.callout.type === 'tip' ? '#a7f3d0' : '#bfdbfe';
+      calloutHtml = `<div style="background: ${bg}; border: 1px solid ${brd}; border-radius: 12px; padding: 16px 20px; margin: 18px 0;">
+            <strong style="display: block; color: #0f172a; margin-bottom: 4px; font-size: 14px;">${escapeHtml(sec.callout.title)}</strong>
+            <p style="margin: 0; color: #334155; font-size: 14px; line-height: 1.6;">${escapeHtml(sec.callout.text)}</p>
+          </div>`;
+    }
+    let tableHtml = '';
+    if (sec.table) {
+      const ths = sec.table.headers
+        .map((h) => `<th style="padding: 10px 12px; border-bottom: 2px solid #cbd5e1; background: #f8fafc; color: #0f172a; text-align: left; font-size: 13px;">${escapeHtml(h)}</th>`)
+        .join('');
+      const trs = sec.table.rows
+        .map((row) => `<tr>${row.map((cell) => `<td style="padding: 10px 12px; border-bottom: 1px solid #e2e8f0; color: #334155; font-size: 13px; line-height: 1.5;">${escapeHtml(cell)}</td>`).join('')}</tr>`)
+        .join('');
+      tableHtml = `<div style="overflow-x: auto; margin: 18px 0;"><table style="width: 100%; border-collapse: collapse;"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+    }
+    return `<section style="margin-bottom: 32px;">
+          <h2 style="font-size: 1.45rem; font-weight: 800; color: #0f172a; margin: 0 0 12px 0; line-height: 1.3;">${escapeHtml(sec.heading)}</h2>
+          ${paras}${calloutHtml}${tableHtml}
+        </section>`;
+  }).join('');
+
+  const faqHtml = (g.faq && g.faq.length)
+    ? `<section style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; margin-bottom: 32px;">
+          <h2 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin: 0 0 16px 0;">Frequently Asked Questions</h2>
+          ${g.faq.map((f) => `<div style="margin-bottom: 16px;">
+            <h3 style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">${escapeHtml(f.question)}</h3>
+            <p style="margin: 0; font-size: 14px; color: #475569; line-height: 1.65;">${escapeHtml(f.answer)}</p>
+          </div>`).join('')}
+        </section>`
+    : '';
+
+  const relatedLinks = ALL_GUIDES.filter((o) => o.slug !== g.slug)
+    .slice(0, 4)
+    .map((o) => `<li><a href="/guides/${escapeHtml(o.slug)}" style="color: #2563eb; font-weight: 600; text-decoration: none;">${escapeHtml(o.seoTitle || o.title)}</a></li>`)
+    .join('');
+
+  return `<main style="max-width: 860px; margin: 40px auto; padding: 0 16px; font-family: system-ui, -apple-system, sans-serif;">
+        <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
+          <a href="/" style="color: #2563eb; text-decoration: none;">Home</a> &rsaquo;
+          <a href="/guides" style="color: #2563eb; text-decoration: none;">Guides</a> &rsaquo;
+          <span style="color: #0f172a; font-weight: 600;">${escapeHtml(g.seoTitle || g.title)}</span>
+        </nav>
+        <article style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 36px 28px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04);">
+          <header style="margin-bottom: 28px; border-bottom: 1px solid #e2e8f0; padding-bottom: 20px;">
+            <div style="font-size: 12px; font-weight: 700; color: #1d4ed8; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px;">${escapeHtml(g.category)} &bull; ${escapeHtml(g.readTime)}</div>
+            <h1 style="font-size: 2rem; font-weight: 800; color: #0f172a; line-height: 1.25; margin: 0 0 14px 0;">${escapeHtml(g.title)}</h1>
+            <p style="font-size: 1.05rem; color: #475569; line-height: 1.6; margin: 0 0 14px 0;">${escapeHtml(g.subtitle)}</p>
+            <div style="font-size: 13px; color: #64748b;">By <strong>${escapeHtml(g.author)}</strong> (${escapeHtml(g.authorRole)}) &bull; Updated <time datetime="${AS_OF_ISO}">${escapeHtml(g.date)}</time></div>
+          </header>
+          ${takeawaysHtml ? `<section style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 14px; padding: 20px 24px; margin-bottom: 32px;">
+            <h2 style="font-size: 1.1rem; font-weight: 800; color: #0f172a; margin: 0 0 10px 0;">Key Takeaways</h2>
+            <ul style="margin: 0; padding-left: 20px; color: #1e293b; font-size: 14px;">${takeawaysHtml}</ul>
+          </section>` : ''}
+          ${sectionsHtml}
+          ${faqHtml}
+          <section style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 24px; margin-bottom: 24px;">
+            <h2 style="font-size: 1.1rem; font-weight: 800; color: #0f172a; margin: 0 0 10px 0;">Related Guides &amp; Live Converters</h2>
+            <ul style="margin: 0 0 14px 0; padding-left: 20px; line-height: 1.8; font-size: 14px;">${relatedLinks}</ul>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px;">
+              <a href="/usd-to-eur" style="padding: 6px 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; color: #2563eb; font-weight: 600; text-decoration: none;">USD to EUR</a>
+              <a href="/usd-to-inr" style="padding: 6px 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; color: #2563eb; font-weight: 600; text-decoration: none;">USD to INR</a>
+              <a href="/usd-to-pkr" style="padding: 6px 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; color: #2563eb; font-weight: 600; text-decoration: none;">USD to PKR</a>
+              <a href="/usd-to-bdt" style="padding: 6px 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; color: #2563eb; font-weight: 600; text-decoration: none;">USD to BDT</a>
+              <a href="/usd-to-aed" style="padding: 6px 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; color: #2563eb; font-weight: 600; text-decoration: none;">USD to AED</a>
+            </div>
+          </section>
+          <p style="font-size: 12px; color: #64748b; line-height: 1.5; margin: 0;">Editorial Notice: Rates on CurrenFlow are indicative mid-market benchmarks from open.er-api.com and Coinbase. Informational only — not financial, legal, or tax advice. See our <a href="/about" style="color: #2563eb;">About &amp; Methodology page</a>.</p>
+        </article>
+      </main>`;
+}
+
 const guidesExtraHead = `    <script type="application/ld+json">\n${JSON.stringify([guidesBreadcrumbSchema, guidesWebPageSchema], null, 2)}\n    </script>`;
-const guidesHtml = renderPage(guidesUrl, guidesTitle, guidesDesc, guidesExtraHead);
+const guidesHtml = renderPage(
+  guidesUrl,
+  guidesTitle,
+  guidesDesc,
+  guidesExtraHead,
+  (rawHtml) => rawHtml.replace(/<main[\s\S]*?<\/main>/i, buildGuidesHubMain())
+);
 
 const guidesDir = path.join(distDir, 'guides');
 if (!fs.existsSync(guidesDir)) {
@@ -751,95 +895,36 @@ if (!fs.existsSync(guidesDir)) {
 }
 fs.writeFileSync(path.join(guidesDir, 'index.html'), guidesHtml, 'utf8');
 fs.writeFileSync(path.join(distDir, 'guides.html'), guidesHtml, 'utf8');
-console.log('✓ Pre-rendered /guides and guides.html');
+console.log('Pre-rendered /guides and guides.html with full guide hub HTML.');
 
-// 4. Pre-render 5 In-Depth Financial Guide Articles with Breadcrumbs & Article schema
-const GUIDES = [
-  {
-    slug: 'hidden-bank-exchange-rate-fees',
-    title: 'Hidden Bank Forex Fees: The 3%–5% Markup | CurrenFlow',
-    summary: 'How commercial banks charge 3%–5% in hidden exchange rate markups and practical strategies to eliminate foreign transaction fees on transfers.'
-  },
-  {
-    slug: 'mid-market-vs-retail-exchange-rates',
-    title: 'Mid-Market vs Retail Exchange Rates Guide | CurrenFlow',
-    summary: 'Understand the difference between the true mid-market exchange rate and retail markups quoted by banks, airport kiosks, and cards.'
-  },
-  {
-    slug: 'how-central-banks-impact-forex',
-    title: 'How Central Banks Impact Exchange Rates | CurrenFlow',
-    summary: 'Learn how central bank interest rate decisions from the Fed, ECB, BoE, and RBI influence foreign exchange rates and your purchasing power.'
-  },
-  {
-    slug: 'international-money-transfer-mistakes',
-    title: '7 Costly Money Transfer Mistakes to Avoid | CurrenFlow',
-    summary: 'Avoid expensive hidden currency conversion fees, SWIFT intermediary deductions, and poor transfer timing with expert tips.'
-  },
-  {
-    slug: 'understanding-currency-pairs-forex-spreads',
-    title: 'Currency Pairs, Forex Spreads & Pips | CurrenFlow',
-    summary: 'A complete guide to currency pair notation, base vs quote currencies, pips, and calculating real bid-ask forex spreads on global transfers.'
-  },
-  {
-    slug: 'bank-exchange-rates-vs-mid-market',
-    title: 'Bank Exchange Rates vs Mid-Market Guide | CurrenFlow',
-    summary: 'Learn how retail bank TT buying and selling rates compare against the mid-market benchmark on USD to INR, PKR, AED, and EUR transfers.'
-  },
-  {
-    slug: 'how-to-calculate-exchange-rates',
-    title: 'How to Calculate Exchange Rates: Formula | CurrenFlow',
-    summary: 'Step-by-step guide on how to calculate international currency exchange rates, inverse conversions, and bank spread markups with worked examples.'
-  },
-  {
-    slug: 'best-currency-converter-for-travelers',
-    title: 'Best Currency Converter for Travelers | CurrenFlow',
-    summary: 'Why international travelers use CurrenFlow for live mid-market rates without registration, avoiding Dynamic Currency Conversion and airport markups.'
-  },
-  {
-    slug: 'currenflow-vs-xe-and-bank-converters',
-    title: 'Best Alternatives to XE Currency Converter | CurrenFlow',
-    summary: 'Compare CurrenFlow vs XE, Wise, and commercial bank converters: live mid-market rates, 160+ currencies, zero registration, and transparent fee math.'
-  }
-];
+// 4. Pre-render all financial guide articles from src/data/guidesData.json + completeTransferGuide.json
+console.log(`Pre-rendering ${ALL_GUIDES.length} financial guide articles with full HTML, Article, Breadcrumb & FAQ schemas...`);
 
-console.log(`Pre-rendering ${GUIDES.length} financial guide articles with Article & Breadcrumb schemas...`);
-
-for (const guide of GUIDES) {
+for (const guide of ALL_GUIDES) {
   const guideUrl = `https://www.currenflow.com/guides/${guide.slug}`;
+  const fullTitle = `${guide.seoTitle || guide.title} | CurrenFlow`;
+  const guideTitle = fullTitle.length <= 60 ? fullTitle : fullTitle.slice(0, 57) + '...';
+  const headline = guide.seoTitle || guide.title;
+
   const guideBreadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'CurrenFlow',
-        item: 'https://www.currenflow.com/'
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Guides',
-        item: guidesUrl
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: guide.title.replace(' | CurrenFlow', ''),
-        item: guideUrl
-      }
+      { '@type': 'ListItem', position: 1, name: 'CurrenFlow', item: 'https://www.currenflow.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: guidesUrl },
+      { '@type': 'ListItem', position: 3, name: headline, item: guideUrl }
     ]
   };
 
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: guide.title.replace(' | CurrenFlow', ''),
+    headline: guide.title,
     description: guide.summary,
     mainEntityOfPage: guideUrl,
     author: {
-      '@type': 'Organization',
-      name: 'CurrenFlow Editorial Team',
+      '@type': 'Person',
+      name: guide.author || 'CurrenFlow Editorial Team',
       url: 'https://www.currenflow.com/about'
     },
     publisher: {
@@ -847,15 +932,34 @@ for (const guide of GUIDES) {
       name: 'CurrenFlow',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://www.currenflow.com/favicon.svg'
+        url: 'https://www.currenflow.com/logo.png'
       }
     },
-    datePublished: '2026-10-18',
+    datePublished: guide.slug === 'complete-international-money-transfer-guide' ? '2026-12-21' : '2026-10-18',
     dateModified: AS_OF_ISO
   };
 
-  const guideExtraHead = `    <script type="application/ld+json">\n${JSON.stringify([guideBreadcrumbSchema, articleSchema], null, 2)}\n    </script>`;
-  const guideHtml = renderPage(guideUrl, guide.title, guide.summary, guideExtraHead);
+  const schemas = [guideBreadcrumbSchema, articleSchema];
+  if (guide.faq && guide.faq.length) {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: guide.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer }
+      }))
+    });
+  }
+
+  const guideExtraHead = `    <script type="application/ld+json">\n${JSON.stringify(schemas, null, 2)}\n    </script>`;
+  const guideHtml = renderPage(
+    guideUrl,
+    guideTitle,
+    guide.summary,
+    guideExtraHead,
+    (rawHtml) => rawHtml.replace(/<main[\s\S]*?<\/main>/i, buildGuideArticleMain(guide))
+  );
 
   const guideDir = path.join(distDir, 'guides', guide.slug);
   if (!fs.existsSync(guideDir)) {
@@ -864,7 +968,7 @@ for (const guide of GUIDES) {
   fs.writeFileSync(path.join(guideDir, 'index.html'), guideHtml, 'utf8');
 }
 
-console.log('✓ Successfully pre-rendered all 5 guide articles!');
+console.log(`Successfully pre-rendered all ${ALL_GUIDES.length} guide articles with full HTML body!`);
 
 // 5. Pre-render clean directory pages for /contact, /privacy-policy, and /terms-of-service
 const staticPages = [

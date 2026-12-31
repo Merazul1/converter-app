@@ -21,6 +21,7 @@
 - [How to calculate international currency exchange rates](https://www.currenflow.com/guides/how-to-calculate-exchange-rates)
 - [Best currency converter for international travelers](https://www.currenflow.com/guides/best-currency-converter-for-travelers)
 - [Best alternatives to XE currency converter](https://www.currenflow.com/guides/currenflow-vs-xe-and-bank-converters)
+- [Complete international money transfer guide (2026)](https://www.currenflow.com/guides/complete-international-money-transfer-guide): comprehensive reference on mid-market rates, SWIFT vs local rails, corridor rules, travel card traps, and bank fee audits
 
 ## About
 - [About and methodology](https://www.currenflow.com/about)
